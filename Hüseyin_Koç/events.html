@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EVENTIFY</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="events-filter.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <nav>
+            <a href="homepage.html">Home</a>
+            <a href="events.html" class="current-page">Events</a>
+            <a href="events.html?category=concert">Concerts</a>
+            <a href="events.html?category=festival">Festivals</a>
+            <a href="events.html?category=conference">Conferences</a>
+            <a href="events.html?category=hackathon">Hackathons</a>
+            <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="#">Login</a>
+        <a href="#" class="register-button">Register</a>
+    </div>
+</header>
+
+<main class="events-page">
+    <section class="events-heading">
+        <h1>Events</h1>
+        <p id="eventCount" aria-live="polite">6 events found</p>
+    </section>
+
+    <section class="events-controls">
+        <div class="event-search-box">
+            <input id="eventSearch" type="search"
+                   placeholder="Search event, artist or location..."
+                   aria-label="Search event, artist or location">
+            <button id="clearSearch" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div class="event-search-box location-select-box">
+            <select id="locationSearch" aria-label="Filter by location">
+                <option value="">All locations</option>
+                <option value="lefkosha">Lefkoşa</option>
+                <option value="girne">Girne</option>
+                <option value="magusa">Mağusa</option>
+                <option value="iskele">İskele</option>
+                <option value="guzelyurt">Güzelyurt</option>
+                <option value="lefke">Lefke</option>
+            </select>
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filter events">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="concert">♫ Concerts</button>
+            <button class="filter-button" type="button" data-filter="festival">🎪 Festivals</button>
+            <button class="filter-button" type="button" data-filter="theatre">🎭 Theatre</button>
+            <button class="filter-button" type="button" data-filter="hackathon">▦ Hackathons</button>
+            <button class="filter-button" type="button" data-filter="standup">Stand Up</button>
+            <button class="filter-button" type="button" data-filter="conference">Conferences</button>
+            <button class="filter-button special-filter" type="button" data-filter="free">✓ Free</button>
+            <button class="filter-button special-filter" type="button" data-filter="students">🎓 For Students</button>
+        </div>
+    </section>
+
+    <section class="all-events" id="eventGrid" aria-live="polite"></section>
+
+    <p id="noResults" class="no-results" hidden>No events found. Try another search or filter.</p>
+</main>
+
+<footer>
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="event-data.js"></script>
+<script src="event-system.js"></script>
+</body>
+</html>
