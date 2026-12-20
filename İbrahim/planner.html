@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Planner - EVENTIFY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="../Hüseyin_Koç/homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <nav>
+        <a href="../Hüseyin_Koç/homepage.html">Home</a>
+        <a href="../Hüseyin_Koç/events.html">Events</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="upcoming-events.html">Upcoming</a>
+        <a href="planner.html" class="current-page">My Planner</a>
+        <a href="feedback.html">Reviews</a>
+        <a href="../Hüseyin_Koç/aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="#">Login</a>
+        <a href="#" class="register-button">Register</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <h1>My Event Planner</h1>
+        <p>Keep your saved events and personal plans in one place, track your budget and tick them off when you go.</p>
+    </section>
+
+    <section class="page-section">
+        <div class="planner-stats">
+            <div class="stat-card"><span>Planned events</span><strong id="statTotal">0</strong></div>
+            <div class="stat-card"><span>Still to come</span><strong id="statUpcoming">0</strong></div>
+            <div class="stat-card"><span>Attended</span><strong id="statDone">0</strong></div>
+            <div class="stat-card"><span>Total budget</span><strong id="statBudget">0 TL</strong></div>
+        </div>
+
+        <div class="planner-layout">
+            <div class="panel">
+                <h2 class="section-title">My Plans</h2>
+                <div id="planList"></div>
+                <p id="emptyPlanner" class="empty-message" hidden>
+                    Your planner is empty. Add events from the
+                    <a href="upcoming-events.html">Upcoming Events</a> or <a href="calendar.html">Calendar</a> pages,
+                    or create your own plan.
+                </p>
+            </div>
+
+            <aside class="panel">
+                <h2 class="section-title">Add Your Own Plan</h2>
+                <form id="customPlanForm" novalidate>
+                    <div class="form-group">
+                        <label for="planTitle">Plan title</label>
+                        <input id="planTitle" type="text" placeholder="e.g. Birthday dinner with friends" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planDate">Date and time</label>
+                        <input id="planDate" type="datetime-local" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planLocation">Location</label>
+                        <input id="planLocation" type="text" placeholder="e.g. Kyrenia, Cyprus">
+                    </div>
+                    <div class="form-group">
+                        <label for="planBudget">Budget (TL)</label>
+                        <input id="planBudget" type="number" min="0" step="10" placeholder="0">
+                    </div>
+                    <p class="form-error" id="planError" aria-live="polite"></p>
+                    <button class="pink-button" type="submit"><span data-icon="plus"></span>Add Plan</button>
+                </form>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="planner-data.js"></script>
+<script>
+    const planList = document.getElementById("planList");
+    const emptyPlanner = document.getElementById("emptyPlanner");
+
+    // Turn a stored planner item into display details (saved event or custom plan).
+    function details(item) {
+        if (item.eventId) {
+            const event = Eventify.getEvent(item.eventId);
+            if (!event) return null;
+            return {title: event.title, date: event.date, location: event.location,
+                budget: event.price, label: event.categoryLabel, image: event.image, event: event};
+        }
+        return {title: item.title, date: item.date, location: item.location || "",
+            budget: Number(item.budget) || 0, label: "MY PLAN", image: null, event: null};
+    }
+
+    function updateItem(key, changes) {
+        const items = Eventify.loadPlanner().map(item => item.key === key ? Object.assign(item, changes) : item);
+        Eventify.savePlanner(items);
+    }
+
+    function removeItem(key) {
+        Eventify.savePlanner(Eventify.loadPlanner().filter(item => item.key !== key));
+        Eventify.showToast("Removed from My Planner");
+        render();
+    }
+
+    // Download a .ics file so the plan can be added to Google/Apple/Outlook calendars.
+    function downloadIcs(info) {
+        const start = new Date(info.date);
+        const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+        const stamp = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        const ics = [
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EVENTIFY//Planner//EN",
+            "BEGIN:VEVENT",
+            "UID:" + Date.now() + "@eventify",
+            "DTSTAMP:" + stamp(new Date()),
+            "DTSTART:" + stamp(start),
+            "DTEND:" + stamp(end),
+            "SUMMARY:" + info.title,
+            "LOCATION:" + info.location,
+            "END:VEVENT", "END:VCALENDAR"
+        ].join("\r\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar"}));
+        link.download = info.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics";
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function render() {
+        const now = new Date();
+        const rows = Eventify.loadPlanner()
+            .map(item => ({item: item, info: details(item)}))
+            .filter(row => row.info)
+            .sort((a, b) => new Date(a.info.date) - new Date(b.info.date));
+
+        document.getElementById("statTotal").textContent = rows.length;
+        document.getElementById("statUpcoming").textContent =
+            rows.filter(row => !row.item.done && new Date(row.info.date) > now).length;
+        document.getElementById("statDone").textContent = rows.filter(row => row.item.done).length;
+        document.getElementById("statBudget").textContent =
+            rows.reduce((sum, row) => sum + row.info.budget, 0).toLocaleString("en-US") + " TL";
+
+        planList.innerHTML = "";
+        emptyPlanner.hidden = rows.length > 0;
+
+        rows.forEach(({item, info}) => {
+            const row = document.createElement("div");
+            row.className = "plan-item" + (item.done ? " done" : "");
+
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            check.checked = item.done;
+            check.setAttribute("aria-label", "Mark " + info.title + " as attended");
+            check.addEventListener("change", function () {
+                updateItem(item.key, {done: check.checked});
+                render();
+            });
+
+            let thumb;
+            if (info.image) {
+                thumb = document.createElement("img");
+                thumb.src = info.image;
+                thumb.alt = info.title;
+            } else {
+                thumb = document.createElement("div");
+                thumb.className = "custom-thumb";
+                thumb.appendChild(Eventify.icon("calendar"));
+            }
+
+            const text = document.createElement("div");
+            const label = document.createElement("span");
+            label.className = "event-category";
+            label.textContent = info.label;
+            const title = document.createElement("h4");
+            title.textContent = info.title;
+            const date = Eventify.infoLine("calendar", Eventify.formatDate(info.date) +
+                (new Date(info.date) < now && !item.done ? " (passed)" : ""));
+            const place = document.createElement("div");
+            place.className = "info-row";
+            if (info.location) place.appendChild(Eventify.infoLine("pin", info.location, "span"));
+            place.appendChild(Eventify.infoLine("tag",
+                info.budget ? info.budget.toLocaleString("en-US") + " TL" : "Free", "span"));
+            const note = document.createElement("input");
+            note.className = "note-input";
+            note.type = "text";
+            note.placeholder = "Add a note (who's coming, what to bring...)";
+            note.value = item.note || "";
+            note.setAttribute("aria-label", "Note for " + info.title);
+            note.addEventListener("change", function () {
+                updateItem(item.key, {note: note.value.trim()});
+                Eventify.showToast("Note saved");
+            });
+            text.append(label, title, date, place, note);
+
+            const actions = document.createElement("div");
+            actions.className = "plan-actions";
+            const ics = document.createElement("button");
+            ics.type = "button";
+            ics.className = "outline-button small-button";
+            ics.append(Eventify.icon("download"), document.createTextNode("Add to calendar"));
+            ics.addEventListener("click", () => downloadIcs(info));
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "pink-button small-button";
+            remove.append(Eventify.icon("trash"), document.createTextNode("Remove"));
+            remove.addEventListener("click", () => removeItem(item.key));
+            actions.append(ics, remove);
+
+            row.append(check, thumb, text, actions);
+            planList.appendChild(row);
+        });
+    }
+
+    document.getElementById("customPlanForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const title = document.getElementById("planTitle").value.trim();
+        const date = document.getElementById("planDate").value;
+        const error = document.getElementById("planError");
+
+        if (!title || !date) {
+            error.textContent = "Please enter a title and a date for your plan.";
+            return;
+        }
+        error.textContent = "";
+
+        const items = Eventify.loadPlanner();
+        items.push({
+            key: "c" + Date.now(),
+            title: title,
+            date: date,
+            location: document.getElementById("planLocation").value.trim(),
+            budget: Math.max(0, Number(document.getElementById("planBudget").value) || 0),
+            done: false,
+            note: ""
+        });
+        Eventify.savePlanner(items);
+        this.reset();
+        Eventify.showToast("Plan added");
+        render();
+    });
+
+    render();
+</script>
+</body>
+</html>

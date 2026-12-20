@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events - EVENTIFY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="../Hüseyin_Koç/homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <nav>
+        <a href="../Hüseyin_Koç/homepage.html">Home</a>
+        <a href="../Hüseyin_Koç/events.html">Events</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="upcoming-events.html" class="current-page">Upcoming</a>
+        <a href="planner.html">My Planner</a>
+        <a href="feedback.html">Reviews</a>
+        <a href="../Hüseyin_Koç/aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="#">Login</a>
+        <a href="#" class="register-button">Register</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <h1>Upcoming Events</h1>
+        <p>Never miss an event. Watch the countdown and plan your next experience.</p>
+    </section>
+
+    <section class="page-section">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="upcoming-controls" role="group" aria-label="Filter upcoming events">
+            <button class="chip active" type="button" data-range="all">All Upcoming</button>
+            <button class="chip" type="button" data-range="7">Next 7 Days</button>
+            <button class="chip" type="button" data-range="30">Next 30 Days</button>
+            <button class="chip" type="button" data-range="free"><span data-icon="check"></span>Free</button>
+            <button class="chip" type="button" data-range="students"><span data-icon="cap"></span>For Students</button>
+        </div>
+        <p id="upcomingCount" class="muted" aria-live="polite"></p>
+        <div class="upcoming-list" id="upcomingList"></div>
+        <p id="noUpcoming" class="empty-message" hidden>No upcoming events for this filter. Check the <a href="calendar.html">calendar</a>.</p>
+    </section>
+</main>
+
+<footer>
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="planner-data.js"></script>
+<script>
+    const list = document.getElementById("upcomingList");
+    const count = document.getElementById("upcomingCount");
+    const noUpcoming = document.getElementById("noUpcoming");
+    const chips = Array.from(document.querySelectorAll(".chip"));
+    const DAY = 24 * 60 * 60 * 1000;
+    let range = "all";
+
+    function matchesRange(event, now) {
+        const diff = Eventify.eventDate(event) - now;
+        if (diff <= 0) return false;
+        if (range === "7") return diff <= 7 * DAY;
+        if (range === "30") return diff <= 30 * DAY;
+        if (range === "free") return event.isFree;
+        if (range === "students") return event.forStudents;
+        return true;
+    }
+
+    function countdownBox(value, label) {
+        const box = document.createElement("div");
+        const number = document.createElement("strong");
+        number.textContent = value;
+        const text = document.createElement("small");
+        text.textContent = label;
+        box.append(number, text);
+        return box;
+    }
+
+    function fillCountdown(element, event) {
+        let diff = Math.max(0, Eventify.eventDate(event) - new Date());
+        const days = Math.floor(diff / DAY);
+        diff -= days * DAY;
+        const hours = Math.floor(diff / (60 * 60 * 1000));
+        diff -= hours * 60 * 60 * 1000;
+        const minutes = Math.floor(diff / (60 * 1000));
+        const seconds = Math.floor((diff - minutes * 60 * 1000) / 1000);
+        element.replaceChildren(
+            countdownBox(days, "days"), countdownBox(hours, "hrs"),
+            countdownBox(minutes, "min"), countdownBox(seconds, "sec"));
+    }
+
+    function render() {
+        const now = new Date();
+        const events = EVENTIFY_EVENTS
+            .filter(event => matchesRange(event, now))
+            .sort((a, b) => Eventify.eventDate(a) - Eventify.eventDate(b));
+
+        list.innerHTML = "";
+        count.textContent = events.length + (events.length === 1 ? " event" : " events") + " coming up";
+        noUpcoming.hidden = events.length > 0;
+
+        events.forEach(event => {
+            const card = document.createElement("article");
+            card.className = "upcoming-card";
+
+            const img = document.createElement("img");
+            img.src = event.image;
+            img.alt = event.title;
+
+            const info = document.createElement("div");
+            const category = document.createElement("span");
+            category.className = "event-category";
+            category.textContent = event.categoryLabel;
+            const title = document.createElement("h3");
+            title.textContent = event.title;
+            const date = Eventify.infoLine("calendar", Eventify.formatDate(event.date));
+            const place = Eventify.infoLine("pin", event.location);
+            info.append(category, title, date, place, Eventify.tagsFor(event));
+
+            const side = document.createElement("div");
+            side.className = "upcoming-side";
+            const countdown = document.createElement("div");
+            countdown.className = "countdown";
+            countdown.dataset.id = event.id;
+            fillCountdown(countdown, event);
+            const price = document.createElement("span");
+            price.className = "price-text";
+            price.textContent = Eventify.formatPrice(event);
+            side.append(countdown, price, Eventify.planButton(event, render));
+
+            card.append(img, info, side);
+            list.appendChild(card);
+        });
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", function () {
+        chips.forEach(other => other.classList.toggle("active", other === chip));
+        range = chip.dataset.range;
+        render();
+    }));
+
+    // Update the countdown every second; re-render when an event starts.
+    setInterval(function () {
+        let started = false;
+        document.querySelectorAll(".countdown").forEach(element => {
+            const event = Eventify.getEvent(element.dataset.id);
+            if (Eventify.eventDate(event) <= new Date()) started = true;
+            fillCountdown(element, event);
+        });
+        if (started) render();
+    }, 1000);
+
+    render();
+</script>
+</body>
+</html>
