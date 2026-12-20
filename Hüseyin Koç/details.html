@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Event Details | EVENTIFY</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark event-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="concert.html">
+                EVENTIFY
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="concert.html">Concerts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="festival.html">Festivals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="free.html">Free Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="paid.html">Paid Events</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Event Details -->
+    <main class="container py-5">
+
+        <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm mb-4">
+            <i class="bi bi-arrow-left"></i> Back to Events
+        </a>
+
+        <section class="details-card p-3 p-md-4">
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-4">
+                    <img id="eventImage" class="details-image" src="" alt="Event image">
+                </div>
+
+                <div class="col-md-8">
+                    <span id="eventStatus" class="badge mb-2"></span>
+                    <span id="eventCategory" class="text-secondary small ms-2"></span>
+
+                    <h1 id="eventTitle" class="h2 fw-bold mb-4"></h1>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="details-label">
+                                <i class="bi bi-calendar-event"></i> Date and Time
+                            </div>
+                            <div id="eventDate" class="details-value"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="details-label">
+                                <i class="bi bi-geo-alt"></i> Location
+                            </div>
+                            <div id="eventLocation" class="details-value"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="details-label">
+                                <i class="bi bi-ticket-perforated"></i> Ticket Price
+                            </div>
+                            <div id="eventPrice" class="details-price"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Bootstrap 5 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Details JavaScript -->
+    <script src="details.js"></script>
+
+</body>
+</html>
