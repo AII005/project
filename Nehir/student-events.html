@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore student activities, campus programmes, workshops and events organized for university communities.">
+    <title>Student Events | EventHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/nehir-pages.css" rel="stylesheet">
+</head>
+<body data-category="student-events">
+
+    <!-- Main navigation follows Gokay's EventHub homepage. -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark eventhub-navbar" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">EventHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#eventHubNav"
+                aria-controls="eventHubNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="eventHubNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">All Events</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="concerts.html">Concerts</a></li>
+                            <li><a class="dropdown-item" href="festivals.html">Festivals</a></li>
+                            <li><a class="dropdown-item " href="conferences.html">Conferences</a></li>
+                            <li><a class="dropdown-item " href="hackathons.html">Hackathons</a></li>
+                            <li><a class="dropdown-item " href="competitions.html">Competitions</a></li>
+                            <li><a class="dropdown-item active" href="student-events.html">Student Events</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="search.html">Search Events</a></li>
+                            <li><a class="dropdown-item" href="free-events.html">Free Events</a></li>
+                            <li><a class="dropdown-item" href="paid-events.html">Paid Events</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 py-lg-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="events.html">All Events</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Student Events</li>
+            </ol>
+        </nav>
+
+        <section class="category-hero hero-student-events mb-4">
+            <div class="category-hero-content">
+                <span class="hero-eyebrow">CAMPUS LIFE · STUDENT COMMUNITY</span>
+                <h1>Student Events</h1>
+                <p>Explore student activities, campus programmes, workshops and events organized for university communities.</p>
+                <div class="hero-meta">
+                    <span>📍 North Cyprus</span>
+                    <span>✦ University · Campus · Student life</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-shortcuts mb-4" aria-label="Event categories">
+            <a href="conferences.html" class="category-chip ">🎤 Conferences</a>
+            <a href="hackathons.html" class="category-chip ">💻 Hackathons</a>
+            <a href="competitions.html" class="category-chip ">🏆 Competitions</a>
+            <a href="student-events.html" class="category-chip active">🎓 Student Events</a>
+        </section>
+
+        <section class="filter-panel p-3 p-lg-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-5">
+                    <label for="eventSearch" class="form-label">Search events</label>
+                    <input id="eventSearch" class="form-control" type="search" placeholder="Search by event, organizer or venue...">
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label for="cityFilter" class="form-label">City / Area</label>
+                    <select id="cityFilter" class="form-select">
+                        <option value="">All areas</option>
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label for="audienceFilter" class="form-label">Audience</label>
+                    <select id="audienceFilter" class="form-select">
+                        <option value="">All audiences</option>
+                    </select>
+                </div>
+                <div class="col-8 col-lg-2">
+                    <label for="sortFilter" class="form-label">Sort by</label>
+                    <select id="sortFilter" class="form-select">
+                        <option value="date-asc">Nearest date</option>
+                        <option value="date-desc">Latest date</option>
+                        <option value="title">Event name</option>
+                    </select>
+                </div>
+                <div class="col-4 col-lg-1 d-grid">
+                    <button id="clearFilters" class="btn btn-outline-secondary" type="button">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="section-title mb-1">Upcoming student events</h2>
+                <p class="event-count mb-0" id="eventCount">Loading events...</p>
+            </div>
+            <span class="small text-secondary">Event information includes links to organizer sources.</span>
+        </section>
+
+        <div id="eventGrid" class="row g-4"></div>
+
+        <div id="emptyState" class="empty-state d-none mt-3">
+            <div class="empty-icon">⌕</div>
+            <h3>No matching upcoming events</h3>
+            <p class="text-secondary mb-0">There are no upcoming events in this category matching your filters. Try changing your search or check the sources for new announcements.</p>
+        </div>
+
+        <section id="pastSection" class="archive-section mt-5 d-none">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h2 class="section-title mb-1">Past events &amp; archive</h2>
+                    <p class="event-count mb-0" id="pastCount"></p>
+                </div>
+                <span class="past-label">For reference</span>
+            </div>
+            <div id="pastGrid" class="row g-4"></div>
+        </section>
+
+        <section class="source-note mt-5">
+            <strong>About event information</strong>
+            <p class="mb-1">Event records are based on organizer websites, official calendars or event announcements. Each card includes a source link where available.</p>
+            <p class="mb-0">When the organizer has not published a time, venue detail or fee, the page says so instead of guessing. Always check the source before registering or travelling. Event information can change.</p>
+        </section>
+    </main>
+
+    <footer class="container pt-3 mt-5 mb-4 text-center text-body-secondary border-top">
+        <div class="fw-semibold">EventHub</div>
+        <small>North Cyprus Events &amp; Activities Website · © 2026 EventHub</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/eventhub-bridge.js"></script>
+    <script src="assets/js/nehir-events.js"></script>
+    <script src="assets/js/category-page.js"></script>
+</body>
+</html>
