@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EVENTIFY - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="mehmet.css">
+
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">
+          <span class="brand-event">EVENT</span><span class="brand-ify">IFY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="concerts.html">Concerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="conferences.html">Conferences</a></li>
+            <li class="nav-item"><a class="nav-link" href="hackathons.html">Hackathons</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-link text-decoration-none fw-semibold px-2 brand-ify">Login</a>
+            <a href="register.html" class="btn btn-pink rounded-3 px-3">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="text-center fw-bold brand-event mb-1">Login</h2>
+              <p class="text-center text-muted small mb-4">Sign in to your EVENTIFY account.</p>
+
+              <div id="loginAlert" class="alert alert-success d-none" role="alert">
+                Login successful. <a href="profile.html" class="alert-link">Go to My Profile</a>
+              </div>
+
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label fw-semibold">Email address</label>
+                  <input type="email" class="form-control rounded-3" id="loginEmail" placeholder="name@example.com" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="loginPassword" class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control rounded-3" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label small" for="rememberMe">Remember me</label>
+                  </div>
+                  <a href="#" class="small text-decoration-none brand-ify" data-bs-toggle="modal" data-bs-target="#forgotModal">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-pink rounded-3 w-100 py-2">Login</button>
+              </form>
+
+              <p class="text-center text-muted small mt-3 mb-0">
+                Don't have an account? <a href="register.html" class="text-decoration-none fw-semibold brand-ify">Register</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold brand-event" id="forgotModalLabel">Reset Password</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="resetForm">
+            <div class="modal-body">
+              <div id="resetAlert" class="alert alert-info d-none" role="alert">
+                If this email exists, a reset link has been sent.
+              </div>
+              <p class="text-muted small">Enter your email address and we will send you a password reset link.</p>
+              <label for="resetEmail" class="form-label fw-semibold">Email address</label>
+              <input type="email" class="form-control rounded-3" id="resetEmail" placeholder="name@example.com" required>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-pink rounded-3">Send Link</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <footer class="site-footer text-white text-center py-4 mt-auto">
+      <div class="container">
+        <h5 class="fw-bold mb-1">EVENTIFY</h5>
+        <p class="small mb-1">CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+        <p class="small mb-0">&copy; 2026 EVENTIFY. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("loginAlert").classList.remove("d-none");
+      });
+
+      document.getElementById("resetForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("resetAlert").classList.remove("d-none");
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

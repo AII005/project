@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EVENTIFY - Contact Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="mehmet.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">
+          <span class="brand-event">EVENT</span><span class="brand-ify">IFY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="concerts.html">Concerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="conferences.html">Conferences</a></li>
+            <li class="nav-item"><a class="nav-link" href="hackathons.html">Hackathons</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link active fw-semibold brand-ify" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-link text-decoration-none text-dark px-2">Login</a>
+            <a href="register.html" class="btn btn-pink rounded-3 px-3">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Heading -->
+    <main class="container my-5">
+      <div class="mb-4">
+        <p class="eyebrow-text mb-1">GET IN TOUCH</p>
+        <h1 class="fw-bold brand-event">Contact EVENTIFY</h1>
+        <p class="text-muted mb-0">Have a question about events in Cyprus, tickets, or your account? Send us a message.</p>
+      </div>
+
+      <div class="row g-4">
+    
+        <div class="col-lg-7">
+          <div class="card border-0 rounded-4 shadow-sm h-100">
+            <div class="card-body p-4">
+              <h4 class="fw-bold brand-event mb-3">Send a Message</h4>
+
+              <div id="contactAlert" class="alert alert-success d-none" role="alert">
+                Thanks for reaching out! Your message has been sent.
+              </div>
+
+              <form id="contactForm">
+                <div class="mb-3">
+                  <label for="contactName" class="form-label fw-semibold">Full name</label>
+                  <input type="text" class="form-control rounded-3" id="contactName" placeholder="Your name" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label fw-semibold">Email address</label>
+                  <input type="email" class="form-control rounded-3" id="contactEmail" placeholder="name@example.com" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="contactSubject" class="form-label fw-semibold">Subject</label>
+                  <select class="form-select rounded-3" id="contactSubject">
+                    <option selected>General Question</option>
+                    <option>Ticket Support</option>
+                    <option>Account Help</option>
+                    <option>Event Submission</option>
+                    <option>Report a Problem</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="contactMessage" class="form-label fw-semibold">Message</label>
+                  <textarea class="form-control rounded-3" id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-pink rounded-3 px-4">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+   
+        <div class="col-lg-5">
+          <div class="card border-0 rounded-4 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h5 class="fw-bold brand-event mb-3">Contact Information</h5>
+              <p class="mb-2"><strong>Email:</strong> support@eventifycyprus.com</p>
+              <p class="mb-2"><strong>Phone:</strong> +90 533 000 00 00</p>
+              <p class="mb-2"><strong>Office Hours:</strong> Monday - Friday, 09:00 - 17:00</p>
+              <p class="mb-0"><strong>Location:</strong> Nicosia, Cyprus</p>
+            </div>
+          </div>
+
+          <h5 class="fw-bold brand-event mb-3">Frequently Asked Questions</h5>
+          <div class="accordion shadow-sm rounded-4 overflow-hidden" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                  How do I get a ticket for an event?
+                </button>
+              </h2>
+              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Open any event from the <a href="events.html" class="brand-ify">Events</a> page to check date, location, and ticket details.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Are student events free?
+                </button>
+              </h2>
+              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Many student events and university hackathons are free. You can filter them with the "For Students" or "Free" options on the <a href="events.html" class="brand-ify">Events</a> page.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Do I need an account to browse events?
+                </button>
+              </h2>
+              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No, anyone can browse events. Creating an account lets you save events and view your tickets on your <a href="profile.html" class="brand-ify">My Profile</a> page.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <footer class="site-footer text-white text-center py-4 mt-auto">
+      <div class="container">
+        <h5 class="fw-bold mb-1">EVENTIFY</h5>
+        <p class="small mb-1">CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+        <p class="small mb-0">&copy; 2026 EVENTIFY. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("contactAlert").classList.remove("d-none");
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

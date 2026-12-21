@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EVENTIFY - User Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="mehmet.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">
+          <span class="brand-event">EVENT</span><span class="brand-ify">IFY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="concerts.html">Concerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="conferences.html">Conferences</a></li>
+            <li class="nav-item"><a class="nav-link" href="hackathons.html">Hackathons</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="profile.html" class="btn btn-pink rounded-3 px-3">My Profile</a>
+            <a href="login.html" class="btn btn-outline-secondary rounded-3 px-3">Log Out</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile  -->
+    <main class="container my-5">
+      <h2 class="fw-bold section-title mb-4">My Profile</h2>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card border-0 rounded-4 shadow-sm text-center">
+            <div class="card-body p-4">
+              <div class="rounded-circle text-white d-flex align-items-center justify-content-center mx-auto mb-3 fw-bold fs-3" style="width: 80px; height: 80px; background-color: #e61951;">
+                DK
+              </div>
+              <h5 class="fw-bold brand-event mb-1">Deniz Kaya</h5>
+              <p class="text-muted small mb-2">deniz.kaya@example.com</p>
+              <span class="badge badge-pink rounded-pill px-3 py-2 mb-3">Student</span>
+
+              <ul class="list-group list-group-flush text-start mb-3">
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span class="text-muted">City</span>
+                  <span class="fw-semibold">Nicosia, Cyprus</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span class="text-muted">My Tickets</span>
+                  <span class="fw-semibold">2</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span class="text-muted">Saved Events</span>
+                  <span class="fw-semibold">3</span>
+                </li>
+              </ul>
+
+              <a href="login.html" class="btn btn-outline-danger rounded-3 btn-sm w-100">Log Out</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card border-0 rounded-4 shadow-sm">
+            <div class="card-header bg-white border-bottom rounded-top-4 pt-3 px-4">
+              <ul class="nav nav-tabs card-header-tabs" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info-pane" type="button" role="tab" aria-controls="info-pane" aria-selected="true">Account Info</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tickets-tab" data-bs-toggle="tab" data-bs-target="#tickets-pane" type="button" role="tab" aria-controls="tickets-pane" aria-selected="false">My Tickets</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="saved-tab" data-bs-toggle="tab" data-bs-target="#saved-pane" type="button" role="tab" aria-controls="saved-pane" aria-selected="false">Saved Events</button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-body p-4">
+              <div class="tab-content" id="profileTabsContent">
+          
+                <div class="tab-pane fade show active" id="info-pane" role="tabpanel" aria-labelledby="info-tab">
+                  <div id="profileAlert" class="alert alert-success d-none" role="alert">
+                    Your profile changes have been saved.
+                  </div>
+                  <form id="profileForm">
+                    <div class="row g-3">
+                      <div class="col-sm-6">
+                        <label for="fullName" class="form-label fw-semibold">Full name</label>
+                        <input type="text" class="form-control rounded-3" id="fullName" value="Deniz Kaya" required>
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="profileEmail" class="form-label fw-semibold">Email address</label>
+                        <input type="email" class="form-control rounded-3" id="profileEmail" value="deniz.kaya@example.com" required>
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="profilePhone" class="form-label fw-semibold">Phone number</label>
+                        <input type="tel" class="form-control rounded-3" id="profilePhone" value="+90 533 333 33 33">
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="profileCity" class="form-label fw-semibold">City</label>
+                        <select class="form-select rounded-3" id="profileCity">
+                          <option selected>Nicosia</option>
+                          <option>Kyrenia</option>
+                          <option>Famagusta</option>
+                          <option>Iskele</option>
+                          <option>Guzelyurt</option>
+                          <option>Lefke</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <label for="favoriteCategory" class="form-label fw-semibold">Favorite category</label>
+                        <select class="form-select rounded-3" id="favoriteCategory">
+                          <option selected>Concerts</option>
+                          <option>Festivals</option>
+                          <option>Theatre</option>
+                          <option>Hackathons</option>
+                          <option>Stand Up</option>
+                          <option>Conferences</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-pink rounded-3 px-4">Save Changes</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="tab-pane fade" id="tickets-pane" role="tabpanel" aria-labelledby="tickets-tab">
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                      <thead>
+                        <tr>
+                          <th>Event</th>
+                          <th>Date</th>
+                          <th>Location</th>
+                          <th>Price</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><a href="concerts.html" class="text-decoration-none fw-semibold brand-event">Cyprus Rock Concert</a></td>
+                          <td>22 Dec 2026 · 21:30</td>
+                          <td>Famagusta, Cyprus</td>
+                          <td>650 TL</td>
+                          <td><span class="badge text-bg-success rounded-pill">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                          <td><a href="hackathons.html" class="text-decoration-none fw-semibold brand-event">University Hackathon</a></td>
+                          <td>24 Dec 2026 · 09:00</td>
+                          <td>Famagusta, Cyprus</td>
+                          <td>Free</td>
+                          <td><span class="badge badge-pink rounded-pill">Registered</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+          
+                <div class="tab-pane fade" id="saved-pane" role="tabpanel" aria-labelledby="saved-tab">
+                  <div class="list-group list-group-flush">
+                    <a href="festivals.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 py-3">
+                      <div>
+                        <h6 class="fw-bold brand-event mb-1">Summer Festival</h6>
+                        <small class="text-muted">25 December 2026 · Nicosia, Cyprus</small>
+                      </div>
+                      <span class="badge badge-pink rounded-pill">Festival</span>
+                    </a>
+                    <a href="festivals.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 py-3">
+                      <div>
+                        <h6 class="fw-bold brand-event mb-1">Winter Lights Festival</h6>
+                        <small class="text-muted">18-27 Dec 2026 · Famagusta, Cyprus</small>
+                      </div>
+                      <span class="badge bg-secondary rounded-pill">300 TL</span>
+                    </a>
+                    <a href="conferences.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 py-3">
+                      <div>
+                        <h6 class="fw-bold brand-event mb-1">Technology Conference</h6>
+                        <small class="text-muted">28 December 2026 · Nicosia, Cyprus</small>
+                      </div>
+                      <span class="badge badge-pink rounded-pill">Free</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <footer class="site-footer text-white text-center py-4 mt-auto">
+      <div class="container">
+        <h5 class="fw-bold mb-1">EVENTIFY</h5>
+        <p class="small mb-1">CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+        <p class="small mb-0">&copy; 2026 EVENTIFY. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("profileForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("profileAlert").classList.remove("d-none");
+      });
+    </script>
+  </body>
+</html>

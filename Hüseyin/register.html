@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EVENTIFY - Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="mehmet.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">
+          <span class="brand-event">EVENT</span><span class="brand-ify">IFY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="concerts.html">Concerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="conferences.html">Conferences</a></li>
+            <li class="nav-item"><a class="nav-link" href="hackathons.html">Hackathons</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-link text-decoration-none text-dark px-2">Login</a>
+            <a href="register.html" class="btn btn-pink rounded-3 px-3">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+          <div class="card border-0 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="text-center fw-bold brand-event mb-1">Create Account</h2>
+              <p class="text-center text-muted small mb-4">Join EVENTIFY to discover events across Cyprus.</p>
+
+              <div id="registerAlert" class="alert d-none" role="alert"></div>
+
+              <form id="registerForm">
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="firstName" class="form-label fw-semibold">First name</label>
+                    <input type="text" class="form-control rounded-3" id="firstName" placeholder="Deniz" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="lastName" class="form-label fw-semibold">Last name</label>
+                    <input type="text" class="form-control rounded-3" id="lastName" placeholder="Kaya" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="registerEmail" class="form-label fw-semibold">Email address</label>
+                  <input type="email" class="form-control rounded-3" id="registerEmail" placeholder="name@example.com" required>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="registerCity" class="form-label fw-semibold">City</label>
+                    <select class="form-select rounded-3" id="registerCity">
+                      <option selected>Nicosia</option>
+                      <option>Kyrenia</option>
+                      <option>Famagusta</option>
+                      <option>Iskele</option>
+                      <option>Guzelyurt</option>
+                      <option>Lefke</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="accountType" class="form-label fw-semibold">Account type</label>
+                    <select class="form-select rounded-3" id="accountType">
+                      <option value="student" selected>Student</option>
+                      <option value="attendee">Event Attendee</option>
+                      <option value="organizer">Organizer</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="registerPassword" class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control rounded-3" id="registerPassword" minlength="6" placeholder="Create a password" required>
+                  <div class="form-text">Must be at least 6 characters long.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label fw-semibold">Confirm password</label>
+                  <input type="password" class="form-control rounded-3" id="confirmPassword" minlength="6" placeholder="Re-enter your password" required>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                  <label class="form-check-label small" for="termsCheck">
+                    I agree to the terms and conditions.
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-pink rounded-3 w-100 py-2">Register</button>
+              </form>
+
+              <p class="text-center text-muted small mt-3 mb-0">
+                Already have an account? <a href="login.html" class="text-decoration-none fw-semibold brand-ify">Login</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer text-white text-center py-4 mt-auto">
+      <div class="container">
+        <h5 class="fw-bold mb-1">EVENTIFY</h5>
+        <p class="small mb-1">CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+        <p class="small mb-0">&copy; 2026 EVENTIFY. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var password = document.getElementById("registerPassword").value;
+        var confirmPassword = document.getElementById("confirmPassword").value;
+        var alertBox = document.getElementById("registerAlert");
+
+        if (password !== confirmPassword) {
+          alertBox.className = "alert alert-danger";
+          alertBox.textContent = "Passwords do not match. Please try again.";
+          return;
+        }
+
+        alertBox.className = "alert alert-success";
+        alertBox.innerHTML = 'Account created successfully. <a href="login.html" class="alert-link">Login here</a>';
+        this.reset();
+      });
+    </script>
+  </body>
+</html>
