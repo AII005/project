@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EVENTIFY</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/details.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main class="details-page container py-4">
+    <!-- Page Links and Event Switcher -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <a href="events.html" id="backLink" class="btn btn-outline-secondary btn-sm">&larr; Back to Events</a>
+        <div class="btn-group btn-group-sm" id="eventSwitcher" role="group" aria-label="Popular events"></div>
+    </div>
+
+    <div id="eventNotFound" class="alert alert-light border text-center py-5" hidden>
+        This event could not be found. <a href="events.html" class="text-link">See all events</a>
+    </div>
+
+    <div id="eventContent">
+        <!-- Event Summary Card -->
+        <section class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-5">
+                    <img id="evImg" class="details-image" src="images/acoustic-evening.jpg" alt="">
+                </div>
+                <div class="col-md-7">
+                    <p class="small mb-2"><span id="evStatus" class="badge me-2"></span><span id="evMeta"></span></p>
+                    <h1 class="h2 fw-bold mb-2" id="evTitle"></h1>
+                    <p class="text-secondary mb-4" id="evSub"></p>
+
+                    <div class="row g-3 pt-3 border-top small">
+                        <div class="col-sm-6">
+                            <div class="details-label">Date and Time</div>
+                            <div class="details-value" id="evDate"></div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="details-label">Location</div>
+                            <div class="details-value" id="evLoc"></div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="details-label">Ticket Price</div>
+                            <div class="fs-5 fw-bold details-price" id="evPrice"></div>
+                        </div>
+                        <div class="col-sm-6" id="evCapBox">
+                            <div class="details-label">Availability</div>
+                            <div class="details-value" id="evCap"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4" id="planButton"></div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="details-nav mb-4" aria-label="Sections on this page">
+            <a href="#details">Details</a>
+            <a href="#location">Location</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#tickets">Tickets</a>
+        </nav>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <section id="details" class="card border-0 shadow-sm rounded-3 p-4 mb-4">
+                    <h2 class="h5 fw-bold mb-2">About This Event</h2>
+                    <p class="small text-secondary mb-0" id="evAbout"></p>
+                </section>
+
+                <section id="location" class="card border-0 shadow-sm rounded-3 p-4 mb-4">
+                    <h2 class="h5 fw-bold mb-2">Event Location</h2>
+                    <p class="small text-secondary mb-2" id="evCity"></p>
+                    <a class="text-link" id="cityLink" href="events.html"></a>
+                </section>
+
+                <section id="schedule" class="card border-0 shadow-sm rounded-3 p-4">
+                    <h2 class="h5 fw-bold mb-3">Event Schedule</h2>
+                    <ul class="list-group list-group-flush small" id="evSchedule"></ul>
+                </section>
+            </div>
+
+            <!-- Ticket Information -->
+            <aside id="tickets" class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-3 p-4">
+                    <h2 class="h5 fw-bold mb-3">Ticket Information</h2>
+                    <p id="pastNotice" class="alert alert-warning small" hidden>
+                        This event has already taken place. Booking stays open only for the demonstration.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom">
+                        <div>
+                            <div class="fw-semibold small" id="tierName"></div>
+                            <div class="small text-secondary" id="unitPriceLabel"></div>
+                        </div>
+                        <div class="input-group input-group-sm quantity-control">
+                            <button class="btn btn-outline-secondary" id="qtyMinus" type="button" aria-label="Remove one ticket">&minus;</button>
+                            <input id="qty" type="text" class="form-control text-center bg-white" value="1" aria-label="Number of tickets" readonly>
+                            <button class="btn btn-outline-secondary" id="qtyPlus" type="button" aria-label="Add one ticket">+</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between fw-bold my-3">
+                        <span>Total</span>
+                        <span class="total-price" id="totalLabel" aria-live="polite"></span>
+                    </div>
+
+                    <button class="btn btn-pink w-100 fw-semibold" id="reserveBtn" type="button"></button>
+                    <div id="msg" class="alert alert-success small mt-3 mb-0" role="status" hidden>
+                        <span id="msgText"></span>
+                        <a href="profile.html" class="alert-link">See it on My Profile</a>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0">Demo booking: no payment is taken and no real ticket is issued.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/details.js"></script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+/* EVENTIFY - Global design system (based on Gökay's homepage design).
+   Loaded on every page, after Bootstrap on the pages that use Bootstrap.
+   Page-specific rules live in home, events, category, details, account and planning.css. */
+
+:root {
+    --pink: #e91e50;
+    --pink-dark: #c9173f;
+    --pink-soft: #fde8ee;
+    --navy: #172554;
+    --page-background: #f1f3fa;
+    --text: #222;
+    --text-muted: #687386;
+    --border: #e1e4eb;
+    --radius: 13px;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: var(--page-background);
+    color: var(--text);
+}
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #fbc2d0;
+    outline-offset: 2px;
+}
+
+/* NAVBAR (named site-header so it never clashes with Bootstrap's .navbar) */
+.site-header {
+    width: 100%;
+    min-height: 70px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 10px 3%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1000;
+    line-height: 1.2;
+}
+
+.logo {
+    text-decoration: none;
+}
+
+.logo h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.site-header nav a,
+.site-header .user-menu a,
+.nav-toggle {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.site-header nav a:hover,
+.site-header .user-menu a:hover,
+.nav-toggle:hover,
+.site-header nav .current-page {
+    color: var(--pink);
+}
+
+.site-header nav .current-page {
+    font-weight: bold;
+}
+
+.nav-group {
+    position: relative;
+}
+
+.nav-toggle {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+.nav-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 2px 3px 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.nav-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    min-width: 190px;
+    padding: 8px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.nav-group.open .nav-menu {
+    display: block;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.nav-menu a:hover {
+    background: var(--pink-soft);
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+}
+
+.site-header .user-menu .register-button,
+.site-header .user-menu .register-button:hover {
+    background: var(--pink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+}
+
+.menu-button {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--page-background);
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    height: 3px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background: var(--navy);
+}
+
+/* BUTTONS */
+.pink-button,
+.outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 22px;
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pink-button {
+    background: var(--pink);
+    color: #fff;
+}
+
+.pink-button:hover {
+    background: var(--pink-dark);
+    color: #fff;
+}
+
+.outline-button {
+    background: #fff;
+    color: var(--pink);
+}
+
+.outline-button:hover {
+    background: var(--pink-soft);
+    color: var(--pink);
+}
+
+.small-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 9px;
+}
+
+/* SECTION TITLES AND TEXT */
+.section-title {
+    margin: 0 0 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--pink);
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.empty-message {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.empty-message a {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+/* EVENT CARDS (Events, Search and all category pages) */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(31, 28, 55, 0.14);
+}
+
+.event-card > img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #e6e5ed;
+}
+
+img.category-image {
+    object-position: bottom;
+}
+
+.event-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+}
+
+.event-info h3 {
+    margin: 10px 0 7px;
+    color: #202638;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.event-info p {
+    margin: 5px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.event-category {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.event-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.event-bottom strong,
+.event-bottom a {
+    color: var(--pink);
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.event-bottom a:hover {
+    text-decoration: underline;
+}
+
+.event-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 14px;
+}
+
+.event-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.free-tag {
+    color: #187044;
+    background: #e4f7ed;
+}
+
+.student-tag {
+    color: #2456a6;
+    background: #e8f0ff;
+}
+
+.saved-tag {
+    color: var(--pink-dark);
+    background: var(--pink-soft);
+}
+
+.past-tag {
+    color: #555c6b;
+    background: #eceef3;
+}
+
+/* ICONS (inline SVG line icons) */
+.icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.info-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.info-line .icon {
+    width: 15px;
+    height: 15px;
+    color: var(--pink);
+}
+
+/* TOAST MESSAGE (named site-toast so it never clashes with Bootstrap's .toast) */
+.site-toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    z-index: 2000;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 30px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.site-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ABOUT PAGE */
+.about-content {
+    padding: 60px 8%;
+    line-height: 1.8;
+}
+
+.about-content h1 {
+    color: var(--navy);
+    font-size: 35px;
+}
+
+.about-content h2 {
+    color: var(--pink);
+}
+
+.about-content p {
+    max-width: 800px;
+}
+
+.about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* FOOTER */
+.site-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 30px;
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.site-footer h2 {
+    margin: 20px 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.site-footer p {
+    margin: 16px 0;
+}
+
+/* BOOTSTRAP THEME (gives Bootstrap components the EVENTIFY colours) */
+.btn-pink {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--pink);
+    --bs-btn-border-color: var(--pink);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--pink-dark);
+    --bs-btn-hover-border-color: var(--pink-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--pink-dark);
+    --bs-btn-active-border-color: var(--pink-dark);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--pink);
+    --bs-btn-disabled-border-color: var(--pink);
+}
+
+.brand-event {
+    color: var(--navy);
+}
+
+.brand-ify {
+    color: var(--pink);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #fbc2d0;
+}
+
+.form-check-input:checked {
+    background-color: var(--pink);
+    border-color: var(--pink);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+    .event-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 4%;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .site-header nav,
+    .site-header .user-menu {
+        display: none;
+        width: 100%;
+    }
+
+    .site-header.menu-open nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-header.menu-open .user-menu {
+        display: flex;
+        padding: 10px 0;
+    }
+
+    .site-header nav > a,
+    .nav-toggle {
+        display: block;
+        width: 100%;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+    }
+
+    .nav-menu {
+        position: static;
+        padding: 4px 0 4px 14px;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

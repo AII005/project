@@ -1,0 +1,185 @@
+/* EVENTIFY - Category pages
+   Hüseyin: Concerts, Festivals, Free Events, Paid Events
+   Nehir:   Conferences, Hackathons, Competitions, Student Events */
+
+/* Three cards per row, as on Hüseyin's and Nehir's original pages. */
+.category-page .event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.category-page .form-control,
+.category-page .form-select {
+    border-radius: 12px;
+}
+
+/* PAGE HEADING (Hüseyin) */
+.eyebrow,
+.hero-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.eyebrow {
+    color: var(--pink);
+}
+
+.page-heading h1 {
+    color: var(--navy);
+}
+
+/* CATEGORY HERO (Nehir) */
+.category-hero {
+    padding: 48px 5%;
+    border-radius: 20px;
+    background-color: var(--navy);
+    background-position: center;
+    background-size: cover;
+    color: #fff;
+}
+
+.hero-conferences {
+    background-image:
+        linear-gradient(90deg, rgba(23, 37, 84, 0.95), rgba(23, 37, 84, 0.6)),
+        url("../images/conference.jpg");
+}
+
+.hero-hackathons,
+.hero-competitions {
+    background-image:
+        linear-gradient(90deg, rgba(23, 37, 84, 0.95), rgba(23, 37, 84, 0.6)),
+        url("../images/hackathon.jpg");
+}
+
+.hero-student-events {
+    background-image:
+        linear-gradient(90deg, rgba(23, 37, 84, 0.95), rgba(23, 37, 84, 0.6)),
+        url("../images/festival8.jpg");
+}
+
+.category-hero h1 {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.category-hero p {
+    max-width: 620px;
+    font-size: 18px;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+/* CATEGORY SHORTCUTS */
+.category-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-chip {
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: #fff;
+    color: #4d5668;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.category-chip:hover {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+}
+
+.category-chip.active {
+    background: var(--pink);
+    color: #fff;
+}
+
+/* FILTERS, EMPTY STATE AND ARCHIVE */
+.filter-panel,
+.empty-state,
+.source-note {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.filter-panel .form-label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.event-count {
+    color: var(--text-muted);
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.empty-state h3 {
+    font-size: 20px;
+}
+
+.empty-icon {
+    color: var(--pink);
+    font-size: 36px;
+}
+
+.archive-section {
+    padding-top: 30px;
+    border-top: 1px solid #d9deea;
+}
+
+.archive-section .event-card > img {
+    filter: grayscale(0.7);
+}
+
+.past-label {
+    padding: 6px 12px;
+    border-radius: 15px;
+    background: #e3e6ee;
+    color: #555c6b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.source-note {
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+@media (max-width: 991px) {
+    .category-page .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .category-page .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-hero {
+        padding: 32px 24px;
+    }
+
+    .category-hero h1 {
+        font-size: 30px;
+    }
+}

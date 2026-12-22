@@ -1,0 +1,204 @@
+/* EVENTIFY - All Events and Search Events pages (Gökay) */
+
+.events-page,
+.search-results-page {
+    width: 95%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 28px 0 55px;
+}
+
+.events-heading h1,
+.search-results-page h1 {
+    margin: 0 0 8px;
+    color: #202b48;
+    font-size: 30px;
+}
+
+.events-heading p,
+.results-count {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* EVENTS PAGE CONTROLS */
+.events-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 34px 0 28px;
+}
+
+.event-search-box {
+    display: flex;
+    flex: 1 1 260px;
+    align-items: center;
+    max-width: 390px;
+    padding: 0 12px;
+    border: 1px solid #d9deea;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.event-search-box input,
+.event-search-box select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 4px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #4d5668;
+    font-size: 14px;
+}
+
+.event-search-box:focus-within {
+    border-color: var(--pink);
+}
+
+/* The page has its own clear button, so the browser's one is hidden. */
+.event-search-box input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.event-search-box select {
+    cursor: pointer;
+}
+
+.event-search-box button {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-button {
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: #fff;
+    color: #4d5668;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.filter-button:hover {
+    background: #fce2e9;
+    color: #d91d50;
+}
+
+.filter-button.special-filter {
+    border-color: #dfe4ed;
+}
+
+.filter-button.active {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+}
+
+.no-results,
+.empty-search-message {
+    padding: 35px 10px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* SEARCH PAGE */
+.results-search-form {
+    display: flex;
+    gap: 12px;
+    max-width: 750px;
+    margin: 20px 0 22px;
+}
+
+.results-search-form input,
+.results-search-form select {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #d9deea;
+    border-radius: 12px;
+    background: #fff;
+    color: #4d5668;
+    font-size: 15px;
+}
+
+.results-search-form input {
+    flex: 1;
+}
+
+.extra-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin: 0 0 28px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.extra-filters h2 {
+    width: 100%;
+    margin: 0;
+    color: #202b48;
+    font-size: 17px;
+}
+
+.filter-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #4d5668;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.filter-option select {
+    padding: 8px;
+    border: 1px solid #d9deea;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.search-results-page > h2 {
+    margin-bottom: 6px;
+    color: #202b48;
+}
+
+.results-count {
+    margin-bottom: 22px;
+}
+
+@media (max-width: 700px) {
+    .events-controls {
+        align-items: stretch;
+    }
+
+    .event-search-box {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .results-search-form {
+        flex-direction: column;
+    }
+}

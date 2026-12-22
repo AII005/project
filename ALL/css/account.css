@@ -1,0 +1,49 @@
+/* EVENTIFY - Login, Register, Profile and Contact pages (Mehmet) */
+
+.eyebrow-text {
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.badge-pink {
+    background-color: var(--pink);
+    color: #fff;
+}
+
+.nav-tabs .nav-link {
+    color: var(--text);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--pink);
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--pink-soft);
+    color: var(--navy);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 3px #fbc2d0;
+}
+
+.demo-note {
+    color: var(--text-muted);
+    font-size: 13px;
+}

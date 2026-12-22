@@ -1,0 +1,711 @@
+/* EVENTIFY - Calendar, Upcoming Events, My Planner and Reviews pages (İbrahim)
+   The navbar, footer, buttons, tags and icons come from style.css. */
+
+/* PAGE HEADER */
+.page-header {
+    margin: 0 1%;
+    padding: 55px 6%;
+    border-radius: 0 0 20px 20px;
+    color: #fff;
+    background-image:
+        linear-gradient(90deg, rgba(23, 37, 84, 0.92), rgba(23, 37, 84, 0.55)),
+        url("../images/festival.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.page-header h1 {
+    margin: 0 0 10px;
+    font-size: 38px;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 18px;
+    max-width: 650px;
+}
+
+.page-section {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto 50px;
+}
+
+.panel {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+/* ===================== CALENDAR PAGE ===================== */
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.calendar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.calendar-top h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 24px;
+}
+
+.calendar-nav {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: #f1f3fa;
+    color: var(--navy);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.calendar-nav:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+.weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.weekdays div {
+    text-align: center;
+    font-weight: bold;
+    color: #687386;
+    font-size: 13px;
+    padding-bottom: 6px;
+}
+
+.calendar-day {
+    min-height: 92px;
+    border: 1px solid #e4e6eb;
+    border-radius: 10px;
+    background: #fff;
+    padding: 7px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.calendar-day:hover {
+    border-color: var(--pink);
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: 0;
+    cursor: default;
+}
+
+.calendar-day .day-number {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.calendar-day.today .day-number {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day.selected {
+    border: 2px solid var(--pink);
+    background: #fff5f8;
+}
+
+.day-event {
+    display: block;
+    background: var(--pink-soft);
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.day-list h3 {
+    margin-top: 0;
+    color: var(--navy);
+}
+
+.day-event-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+.day-event-item:last-child {
+    border-bottom: 0;
+}
+
+.day-event-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.day-event-item h4 {
+    margin: 4px 0;
+}
+
+.day-event-item p {
+    margin: 3px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ===================== UPCOMING EVENTS PAGE ===================== */
+.upcoming-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    background: #fff;
+    color: #555;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.chip.active,
+.chip:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+.upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.upcoming-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    padding-right: 22px;
+}
+
+.upcoming-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.upcoming-card h3 {
+    margin: 6px 0;
+}
+
+.upcoming-card p {
+    margin: 4px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.upcoming-side {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.countdown {
+    display: flex;
+    gap: 6px;
+}
+
+.countdown div {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 9px;
+    min-width: 54px;
+    padding: 8px 4px;
+}
+
+.countdown strong {
+    display: block;
+    font-size: 20px;
+}
+
+.countdown small {
+    font-size: 10px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.price-text {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+/* ===================== PLANNER PAGE ===================== */
+.planner-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    border-top: 4px solid var(--pink);
+}
+
+.stat-card:nth-child(even) {
+    border-top-color: var(--navy);
+}
+
+.stat-card span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 28px;
+    color: var(--navy);
+    margin-top: 6px;
+}
+
+.planner-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.plan-item {
+    display: grid;
+    grid-template-columns: auto 90px minmax(0, 1fr) auto;
+    gap: 15px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+.plan-item:last-child {
+    border-bottom: 0;
+}
+
+.plan-item img,
+.plan-item .custom-thumb {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.custom-thumb {
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.plan-item h4 {
+    margin: 3px 0;
+}
+
+.plan-item p {
+    margin: 2px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.plan-item.done h4 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.plan-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.plan-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.note-input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 7px 10px;
+    border: 1px solid #e4e6eb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+/* FORMS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #d9deea;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #fbc2d0;
+    border-color: var(--pink);
+}
+
+.form-error {
+    color: var(--pink-dark);
+    font-size: 13px;
+    min-height: 16px;
+    margin: 0 0 10px;
+}
+
+/* ===================== FEEDBACK PAGE ===================== */
+.feedback-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.star-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.star-input input {
+    display: none;
+}
+
+.star-input label {
+    font-size: 30px;
+    color: #d9deea;
+    cursor: pointer;
+}
+
+.star-input label:hover,
+.star-input label:hover ~ label,
+.star-input input:checked ~ label {
+    color: var(--pink);
+}
+
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.rating-big {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.stars {
+    color: var(--pink);
+    letter-spacing: 2px;
+}
+
+.review-card {
+    border-bottom: 1px solid #e4e6eb;
+    padding: 16px 0;
+}
+
+.review-card:last-child {
+    border-bottom: 0;
+}
+
+.review-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.review-head strong {
+    color: var(--navy);
+}
+
+.review-card p {
+    margin: 8px 0 0;
+    line-height: 1.6;
+}
+
+.review-filter {
+    padding: 10px;
+    border: 1px solid #d9deea;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.newsletter {
+    margin-top: 30px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.newsletter h2 {
+    margin: 0 0 6px;
+}
+
+.newsletter p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.newsletter form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter input {
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    min-width: 250px;
+    font-family: inherit;
+}
+
+/* Review helpers */
+.form-label {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.reviews-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.reviews-top .section-title {
+    margin: 0;
+}
+
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 2px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.custom-thumb .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.stars .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.stars .star-empty {
+    color: #d9deea;
+}
+
+#averageStars .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.star-input label .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.review-head > div:last-child {
+    text-align: right;
+}
+
+.review-head .stars {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .calendar-layout,
+    .planner-layout,
+    .feedback-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .upcoming-card {
+        grid-template-columns: 160px minmax(0, 1fr);
+        padding-right: 0;
+    }
+
+    .upcoming-side {
+        grid-column: 1 / -1;
+        padding: 0 0 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        padding: 35px 25px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        padding: 4px;
+    }
+
+    .day-event {
+        font-size: 0;
+        height: 7px;
+        padding: 0;
+    }
+
+    .upcoming-card {
+        grid-template-columns: 1fr;
+    }
+
+    .upcoming-card > div:not(.upcoming-side) {
+        padding: 0 18px;
+    }
+
+    .plan-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .plan-item img,
+    .plan-item .custom-thumb {
+        display: none;
+    }
+
+    .plan-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+
+    .planner-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .newsletter input {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* Spacing around the category label and planner button */
+.review-head .event-category {
+    display: table;
+    margin-top: 6px;
+}
+
+.day-event-item .small-button {
+    margin-top: 8px;
+}
+
+/* Event titles that open the Event Details page */
+.event-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.event-link:hover {
+    color: var(--pink);
+}

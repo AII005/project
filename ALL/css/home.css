@@ -1,0 +1,240 @@
+/* EVENTIFY - Homepage (Gökay's original layout) */
+
+/* HERO SLIDER */
+.hero {
+    position: relative;
+    min-height: 520px;
+    margin: 0 1%;
+    border-radius: 0 0 20px 20px;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)),
+        url("../images/banner1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: #fff;
+    transition: background-image 0.3s ease;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    cursor: pointer;
+}
+
+.arrow.left {
+    left: 18px;
+}
+
+.arrow.right {
+    right: 18px;
+}
+
+/* SMALL BANNERS */
+.banner-list {
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+    margin: 0 1%;
+    padding: 12px 5%;
+    background: #111;
+}
+
+.banner-list img {
+    width: 33.333%;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* SEARCH */
+.search-section {
+    padding: 25px;
+    text-align: center;
+}
+
+.search-section form {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.search-section input {
+    width: 50%;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    font-size: 15px;
+}
+
+.search-section button {
+    padding: 15px 28px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--pink);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* CATEGORIES AND FEATURED EVENTS */
+.categories,
+.featured {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.categories {
+    padding: 15px 0 40px;
+}
+
+.categories h2,
+.featured h2 {
+    padding-left: 12px;
+    border-left: 4px solid var(--pink);
+    font-size: 22px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.category-card {
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.04);
+}
+
+.featured {
+    padding: 20px 0 50px;
+}
+
+.featured-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.featured-heading p {
+    color: #777;
+}
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.featured .event-card {
+    color: inherit;
+    text-decoration: none;
+}
+
+.featured .event-card > img {
+    height: 200px;
+}
+
+.featured-label {
+    margin-top: 8px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .category-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 350px;
+        padding: 25px 25px 70px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* On small screens the arrows sit below the text instead of over it. */
+    .arrow {
+        top: auto;
+        bottom: 14px;
+        transform: none;
+    }
+
+    .banner-list img {
+        min-width: 80%;
+    }
+
+    .search-section form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .event-container {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

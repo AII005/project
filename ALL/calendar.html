@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar - EVENTIFY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planning.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <h1>Event Calendar</h1>
+        <p>See every event in Cyprus by month. Click a day to see what's happening and add it to your planner.</p>
+    </section>
+
+    <section class="page-section calendar-layout">
+        <div class="panel">
+            <div class="calendar-top">
+                <button class="calendar-nav" id="prevMonth" type="button" aria-label="Previous month">&#10094;</button>
+                <h2 id="monthTitle" aria-live="polite">December 2026</h2>
+                <button class="calendar-nav" id="nextMonth" type="button" aria-label="Next month">&#10095;</button>
+            </div>
+            <div class="weekdays">
+                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <aside class="panel day-list">
+            <h3 id="selectedTitle">Select a day</h3>
+            <div id="selectedEvents"></div>
+        </aside>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/calendar.js"></script>
+</body>
+</html>

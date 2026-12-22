@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EVENTIFY</title>
+</head>
+<body>
+<!-- Old address of the details page (Hüseyin). It opens the same event on
+     event-details.html, for example details.html?title=Jazz+on+Stage -->
+<p>Opening <a href="event-details.html">Event Details</a>...</p>
+
+<script src="js/event-data.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const oldEvent = window.EVENTIFY_EVENTS.find(event => event.title === params.get("title"));
+    const eventId = params.get("id") || (oldEvent ? oldEvent.id : null);
+    window.location.replace("event-details.html" + (eventId ? "?id=" + encodeURIComponent(eventId) : ""));
+</script>
+</body>
+</html>

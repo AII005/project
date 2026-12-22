@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EVENTIFY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main class="events-page">
+    <section class="events-heading">
+        <h1>Events</h1>
+        <p id="eventCount" aria-live="polite"></p>
+    </section>
+
+    <section class="events-controls">
+        <div class="event-search-box">
+            <input id="eventSearch" type="search"
+                   placeholder="Search event, artist or location..."
+                   aria-label="Search event, artist or location">
+            <button id="clearSearch" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div class="event-search-box location-select-box">
+            <select id="locationSearch" aria-label="Filter by location">
+                <option value="">All locations</option>
+                <option value="lefkosha">Lefkoşa</option>
+                <option value="girne">Girne</option>
+                <option value="magusa">Mağusa</option>
+                <option value="iskele">İskele</option>
+                <option value="guzelyurt">Güzelyurt</option>
+                <option value="lefke">Lefke</option>
+            </select>
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filter events">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="concert">♫ Concerts</button>
+            <button class="filter-button" type="button" data-filter="festival">🎪 Festivals</button>
+            <button class="filter-button" type="button" data-filter="theatre">🎭 Theatre</button>
+            <button class="filter-button" type="button" data-filter="hackathon">▦ Hackathons</button>
+            <button class="filter-button" type="button" data-filter="standup">Stand Up</button>
+            <button class="filter-button" type="button" data-filter="conference">Conferences</button>
+            <button class="filter-button special-filter" type="button" data-filter="free">✓ Free</button>
+            <button class="filter-button special-filter" type="button" data-filter="paid">₺ Paid</button>
+            <button class="filter-button special-filter" type="button" data-filter="students">🎓 For Students</button>
+            <button class="outline-button small-button" id="clearFilters" type="button">Clear filters</button>
+        </div>
+    </section>
+
+    <section class="event-grid" id="eventGrid" aria-live="polite"></section>
+
+    <p id="noResults" class="no-results" hidden>No events found. Try another search or filter.</p>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/events.js"></script>
+</body>
+</html>

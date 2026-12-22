@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews &amp; Feedback - EVENTIFY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planning.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <h1>Reviews &amp; Feedback</h1>
+        <p>Been to an event? Share your experience and help others choose their next one.</p>
+    </section>
+
+    <section class="page-section">
+        <div class="feedback-layout">
+            <aside class="panel">
+                <h2 class="section-title">Write a Review</h2>
+                <form id="reviewForm" novalidate>
+                    <div class="form-group">
+                        <label for="reviewName">Your name</label>
+                        <input id="reviewName" type="text" placeholder="e.g. Ayşe" maxlength="40" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewEvent">Event</label>
+                        <select id="reviewEvent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <span id="ratingLabel" class="form-label">Rating</span>
+                        <div class="star-input" role="radiogroup" aria-labelledby="ratingLabel">
+                            <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars"><span data-icon="star" data-filled></span></label>
+                            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars"><span data-icon="star" data-filled></span></label>
+                            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars"><span data-icon="star" data-filled></span></label>
+                            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars"><span data-icon="star" data-filled></span></label>
+                            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star"><span data-icon="star" data-filled></span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your review</label>
+                        <textarea id="reviewText" rows="5" maxlength="500" placeholder="What did you like? What could be better?" required></textarea>
+                    </div>
+                    <p class="form-error" id="reviewError" aria-live="polite"></p>
+                    <button class="pink-button" type="submit">Submit Review</button>
+                </form>
+            </aside>
+
+            <div class="panel">
+                <div class="rating-summary">
+                    <div class="rating-big" id="averageRating">0.0</div>
+                    <div>
+                        <div id="averageStars"></div>
+                        <div class="muted" id="reviewCount">0 reviews</div>
+                    </div>
+                </div>
+                <div class="reviews-top">
+                    <h2 class="section-title">What People Say</h2>
+                    <select id="reviewFilter" class="review-filter" aria-label="Filter reviews by event"></select>
+                </div>
+                <div id="reviewList"></div>
+            </div>
+        </div>
+
+        <div class="newsletter">
+            <div>
+                <h2>Stay in the loop</h2>
+                <p>Get the best events in Cyprus in your inbox every week.</p>
+            </div>
+            <form id="newsletterForm" novalidate>
+                <input id="newsletterEmail" type="email" placeholder="Your email address" aria-label="Email address" required>
+                <button class="pink-button" type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/feedback.js"></script>
+</body>
+</html>

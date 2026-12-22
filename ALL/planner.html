@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Planner - EVENTIFY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planning.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <h1>My Event Planner</h1>
+        <p>Keep your saved events and personal plans in one place, track your budget and tick them off when you go.</p>
+    </section>
+
+    <section class="page-section">
+        <div class="planner-stats">
+            <div class="stat-card"><span>Planned events</span><strong id="statTotal">0</strong></div>
+            <div class="stat-card"><span>Still to come</span><strong id="statUpcoming">0</strong></div>
+            <div class="stat-card"><span>Attended</span><strong id="statDone">0</strong></div>
+            <div class="stat-card"><span>Total budget</span><strong id="statBudget">0 TL</strong></div>
+        </div>
+
+        <div class="planner-layout">
+            <div class="panel">
+                <h2 class="section-title">My Plans</h2>
+                <div id="planList"></div>
+                <p id="emptyPlanner" class="empty-message" hidden>
+                    Your planner is empty. Add events from the
+                    <a href="upcoming-events.html">Upcoming Events</a> or <a href="calendar.html">Calendar</a> pages,
+                    or create your own plan.
+                </p>
+            </div>
+
+            <aside class="panel">
+                <h2 class="section-title">Add Your Own Plan</h2>
+                <form id="customPlanForm" novalidate>
+                    <div class="form-group">
+                        <label for="planTitle">Plan title</label>
+                        <input id="planTitle" type="text" placeholder="e.g. Birthday dinner with friends" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planDate">Date and time</label>
+                        <input id="planDate" type="datetime-local" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planLocation">Location</label>
+                        <input id="planLocation" type="text" placeholder="e.g. Kyrenia, Cyprus">
+                    </div>
+                    <div class="form-group">
+                        <label for="planBudget">Budget (TL)</label>
+                        <input id="planBudget" type="number" min="0" step="10" placeholder="0">
+                    </div>
+                    <p class="form-error" id="planError" aria-live="polite"></p>
+                    <button class="pink-button" type="submit"><span data-icon="plus"></span>Add Plan</button>
+                </form>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>

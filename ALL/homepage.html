@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTIFY - Cyprus Events</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">Events</button>
+            <div class="nav-menu">
+                <a href="events.html">All Events</a>
+                <a href="search.html">Search Events</a>
+                <a href="upcoming-events.html">Upcoming Events</a>
+                <a href="calendar.html">Event Calendar</a>
+                <a href="free.html">Free Events</a>
+                <a href="paid.html">Paid Events</a>
+            </div>
+        </div>
+        <a href="concert.html">Concerts</a>
+        <a href="festival.html">Festivals</a>
+        <a href="conferences.html">Conferences</a>
+        <a href="hackathons.html">Hackathons</a>
+        <div class="nav-group">
+            <button class="nav-toggle" type="button" aria-expanded="false">More</button>
+            <div class="nav-menu">
+                <a href="competitions.html">Competitions</a>
+                <a href="student-events.html">Student Events</a>
+                <a href="planner.html">My Planner</a>
+                <a href="feedback.html">Reviews</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+        <a href="aboutus.html">About Us</a>
+    </nav>
+    <div class="user-menu">
+        <a href="login.html" data-guest>Login</a>
+        <a href="register.html" class="register-button" data-guest>Register</a>
+        <a href="login.html" data-member data-logout hidden>Log Out</a>
+        <a href="profile.html" class="register-button" data-member hidden>My Profile</a>
+    </div>
+</header>
+
+<main class="home-main">
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>DISCOVER EVENTS IN CYPRUS</h1>
+            <p>Concerts, festivals, conferences and unforgettable experiences.</p>
+            <a href="events.html" class="pink-button">Explore Events</a>
+        </div>
+        <button class="arrow left" type="button" id="previousSlide" aria-label="Previous banner">&#10094;</button>
+        <button class="arrow right" type="button" id="nextSlide" aria-label="Next banner">&#10095;</button>
+    </section>
+
+    <section class="banner-list">
+        <img src="images/banner1.png" alt="Featured event 1">
+        <img src="images/banner2.png" alt="Featured event 2">
+        <img src="images/banner3.png" alt="Featured event 3">
+    </section>
+
+    <section class="search-section">
+        <form action="events.html" method="get" role="search">
+            <input type="text" name="q" placeholder="Search event, artist or location..." aria-label="Search events">
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="categories">
+        <h2>Categories</h2>
+        <div class="category-container">
+            <a class="category-card" href="concert.html">
+                <img src="images/concert.jpg" alt="Concert">
+            </a>
+            <a class="category-card" href="festival.html">
+                <img src="images/festival.jpg" alt="Festival">
+            </a>
+            <a class="category-card" href="events.html?category=theatre">
+                <img src="images/theatre.jpg" alt="Theatre">
+            </a>
+            <a class="category-card" href="hackathons.html">
+                <img src="images/hackathon.jpg" alt="Hackathon">
+            </a>
+            <a class="category-card" href="events.html?category=standup">
+                <img src="images/standup.jpg" alt="Stand Up">
+            </a>
+            <a class="category-card" href="conferences.html">
+                <img src="images/conference.jpg" alt="Conference">
+            </a>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="featured-heading">
+            <div><h2>Featured Events</h2><p>Don't miss these upcoming events</p></div>
+            <a href="events.html" class="pink-button">View All Events →</a>
+        </div>
+        <div class="event-container" id="featuredEvents"></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <h2>EVENTIFY</h2>
+    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+</footer>
+
+<script src="js/event-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
