@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Events - EVENTIFY</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="search-results.css">
+</head>
+<body>
+<header class="navbar">
+<a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+<nav>
+<a href="homepage.html">Home</a><a href="events.html">Events</a>
+<a href="events.html">Concerts</a><a href="events.html">Festivals</a>
+<a href="events.html">Conferences</a><a href="events.html">Hackathons</a>
+<a href="aboutus.html">About Us</a>
+</nav>
+<div class="user-menu"><a href="#">Login</a><a href="#" class="register-button">Register</a></div>
+</header>
+
+<main class="search-results-page">
+<h1>Search Events</h1>
+<form id="resultsSearchForm" class="results-search-form">
+<input id="resultsSearchInput" name="q" type="search" placeholder="Search event or artist...">
+<select id="resultsLocationInput" name="location" aria-label="Filter by location">
+<option value="">All locations</option><option value="lefkosha">Lefkoşa</option><option value="girne">Girne</option><option value="magusa">Mağusa</option><option value="iskele">İskele</option><option value="guzelyurt">Güzelyurt</option><option value="lefke">Lefke</option>
+</select>
+<button type="submit">Search</button>
+</form>
+
+<section class="extra-filters">
+<h2>Filter Events</h2>
+<label class="filter-option">Category:
+<select id="categoryOnly">
+<option value="all">All categories</option>
+<option value="concert">Concerts</option>
+<option value="festival">Festivals</option>
+<option value="theatre">Theatre</option>
+<option value="hackathon">Hackathons</option>
+<option value="standup">Stand Up</option>
+<option value="conference">Conferences</option>
+</select>
+</label>
+<label class="filter-option"><input type="checkbox" id="studentOnly"> For university students</label>
+<label class="filter-option"><input type="checkbox" id="freeOnly"> Free events only</label>
+</section>
+
+<h2 id="resultsHeading">Search results</h2>
+<p id="resultsCount" class="results-count"></p>
+<section id="searchResultsGrid" class="search-results-grid"></section>
+<p id="emptySearchMessage" class="empty-search-message" hidden>No matching events found. Try another search or change the filters.</p>
+</main>
+
+<footer><h2>EVENTIFY</h2><p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p><p>© 2026 EVENTIFY. All Rights Reserved.</p></footer>
+<script src="event-data.js"></script>
+<script src="event-system.js"></script>
+</body>
+</html>
