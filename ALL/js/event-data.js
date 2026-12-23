@@ -8,6 +8,7 @@
 //   date         "YYYY-MM-DDTHH:MM" (local time)
 //   timeTba      true when the start time has not been announced
 //   price        price in TL, 0 = free, null = not announced yet
+//   paymentLink  public Stripe Sandbox payment link for this event
 //   isFree       true for free events
 //   forStudents  true for student events
 //   isCompetition  true when the event is also listed on the Competitions page
@@ -21,16 +22,19 @@ window.EVENTIFY_EVENTS = [
     {
         id: 1, title: "Live Music Concert", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-18T21:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_6oU7sK4NaewC3pnerHbAs01",
         price: 550, isFree: false, forStudents: false, image: "images/concert.jpg"
     },
     {
         id: 2, title: "Cyprus Music Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-20T19:00", location: "Nicosia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_9B66oGcfCgEKf852IZbAs02",
         price: 750, isFree: false, forStudents: false, image: "images/festival.jpg"
     },
     {
         id: 3, title: "Theatre Night", category: "theatre", categoryLabel: "THEATRE",
         date: "2026-12-22T20:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_9B65kC2F21JQ9NL97nbAs03",
         price: 400, isFree: false, forStudents: false, image: "images/theatre.jpg"
     },
     {
@@ -41,6 +45,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 5, title: "Comedy Night", category: "standup", categoryLabel: "STAND UP",
         date: "2026-12-26T21:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_eVqdR8cfCewCcZX3N3bAs04",
         price: 350, isFree: false, forStudents: false, image: "images/standup.jpg"
     },
     {
@@ -53,11 +58,13 @@ window.EVENTIFY_EVENTS = [
     {
         id: 7, title: "New Year's Eve Party", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-31T22:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_00wdR82F20FM5xv6ZfbAs05",
         price: 900, isFree: false, forStudents: false, image: "images/festival.jpg"
     },
     {
         id: 8, title: "Jazz Evening", category: "concert", categoryLabel: "CONCERT",
         date: "2027-01-09T20:30", location: "Nicosia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_dRm7sK0wUcoue415VbbAs06",
         price: 300, isFree: false, forStudents: true, image: "images/concert.jpg"
     },
     {
@@ -68,11 +75,13 @@ window.EVENTIFY_EVENTS = [
     {
         id: 10, title: "AI & Startups Summit", category: "conference", categoryLabel: "CONFERENCE",
         date: "2027-01-22T10:00", location: "Nicosia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_28E5kCdjGbkqf85bfvbAs07",
         price: 250, isFree: false, forStudents: true, image: "images/conference.jpg"
     },
     {
         id: 11, title: "Classic Theatre: Hamlet", category: "theatre", categoryLabel: "THEATRE",
         date: "2027-02-05T20:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_bJefZga7udsyaRP1EVbAs08",
         price: 450, isFree: false, forStudents: false, image: "images/theatre.jpg"
     },
     {
@@ -88,6 +97,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 14, title: "Startup Pitch Night", category: "conference", categoryLabel: "CONFERENCE",
         date: "2026-12-05T18:30", location: "Nicosia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_28E7sKcfC6064tr4R7bAs09",
         price: 150, isFree: false, forStudents: true, image: "images/conference.jpg"
     },
 
@@ -95,6 +105,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 15, title: "Live Music Night", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-18T21:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_28E7sKa7u606bVTerHbAs0a",
         price: 550, isFree: false, forStudents: false,
         image: "images/concert1.jpg", detailImage: "images/live-music-night.jpg",
         ages: "18+",
@@ -126,6 +137,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 17, title: "Cyprus Rock Concert", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-22T21:30", location: "Famagusta, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_00w9ASa7udsye4183jbAs0b",
         price: 650, isFree: false, forStudents: false, image: "images/concert3.jpg"
     },
     {
@@ -136,6 +148,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 19, title: "Jazz on Stage", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-26T20:30", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_9B65kC7Zmagmf8597nbAs00",
         price: 400, isFree: false, forStudents: false, image: "images/concert5.jpg"
     },
     {
@@ -146,11 +159,13 @@ window.EVENTIFY_EVENTS = [
     {
         id: 21, title: "Pop Music Live", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-30T21:00", location: "Guzelyurt, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_9B66oGfrO4W2aRP0ARbAs0c",
         price: 500, isFree: false, forStudents: false, image: "images/concert7.jpg"
     },
     {
         id: 22, title: "New Year Music Night", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-31T22:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_bJedR8enK0FMf8583jbAs0d",
         price: 900, isFree: false, forStudents: false, image: "images/concert8.jpg"
     },
     {
@@ -161,6 +176,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 24, title: "Winter Symphony", category: "concert", categoryLabel: "CONCERT",
         date: "2027-01-05T20:30", location: "Famagusta, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_8x2cN47Zm9ci1hf0ARbAs0e",
         price: 700, isFree: false, forStudents: false, image: "images/concert10.jpg"
     },
 
@@ -168,6 +184,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 25, title: "Cyprus Culture Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-20T18:00", location: "Nicosia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_eVq4gyfrO74ae4197nbAs0f",
         price: 750, isFree: false, forStudents: false,
         image: "images/festival1.jpg", detailImage: "images/cyprus-culture-festival.jpg",
         ages: "All Ages",
@@ -189,6 +206,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 27, title: "Winter Lights Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-24T17:00", location: "Famagusta, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_bJe7sK1AYbkq7FD2IZbAs0g",
         price: 300, isFree: false, forStudents: false, image: "images/festival3.jpg"
     },
     {
@@ -199,6 +217,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 29, title: "Traditional Arts Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-28T16:00", location: "Guzelyurt, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_14AaEW1AYfAG4trerHbAs0h",
         price: 450, isFree: false, forStudents: false, image: "images/festival5.jpg"
     },
     {
@@ -209,6 +228,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 31, title: "Cyprus Film Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2027-01-02T19:00", location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_00w6oG5Redsy3pn6ZfbAs0i",
         price: 600, isFree: false, forStudents: false, image: "images/festival7.jpg"
     },
     {
@@ -227,6 +247,7 @@ window.EVENTIFY_EVENTS = [
     {
         id: 34, title: "İkiye On Kala", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-19T00:00", timeTba: true, location: "Kyrenia, Cyprus",
+        paymentLink: "https://buy.stripe.com/test_bJecN4enK4W22ljgzPbAs0j",
         price: 1000, isFree: false, forStudents: false, image: "images/resim1.png"
     },
     {

@@ -131,29 +131,38 @@
                         This event has already taken place. Booking stays open only for the demonstration.
                     </p>
 
-                    <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom">
+                    <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom mb-3">
                         <div>
                             <div class="fw-semibold small" id="tierName"></div>
                             <div class="small text-secondary" id="unitPriceLabel"></div>
                         </div>
-                        <div class="input-group input-group-sm quantity-control">
+                        <div class="input-group input-group-sm quantity-control" id="ticketQuantity">
                             <button class="btn btn-outline-secondary" id="qtyMinus" type="button" aria-label="Remove one ticket">&minus;</button>
                             <input id="qty" type="text" class="form-control text-center bg-white" value="1" aria-label="Number of tickets" readonly>
                             <button class="btn btn-outline-secondary" id="qtyPlus" type="button" aria-label="Add one ticket">+</button>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between fw-bold my-3">
-                        <span>Total</span>
-                        <span class="total-price" id="totalLabel" aria-live="polite"></span>
+                    <div id="ticketTotal">
+                        <div class="d-flex justify-content-between fw-bold mb-3">
+                            <span>Total</span>
+                            <span class="total-price" id="totalLabel" aria-live="polite"></span>
+                        </div>
                     </div>
 
-                    <button class="btn btn-pink w-100 fw-semibold" id="reserveBtn" type="button"></button>
+                    <div class="alert alert-info" role="alert" id="checkoutNotice" hidden>
+                        Choose 1–6 tickets on Stripe. Use test card <strong>4242 4242 4242 4242</strong>,
+                        a future expiry date and any three-digit CVC. No real money is charged.
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-primary" role="button" id="stripeLink" target="_blank" rel="noopener noreferrer" hidden>Pay with Stripe (Test)</a>
+                        <button class="btn btn-primary" type="button" id="reserveBtn" disabled>Tickets Not Available Yet</button>
+                    </div>
                     <div id="msg" class="alert alert-success small mt-3 mb-0" role="status" hidden>
                         <span id="msgText"></span>
-                        <a href="profile.html" class="alert-link">See it on My Profile</a>
+                        <a href="profile.html#tickets-tab" class="alert-link">View My Tickets</a>
                     </div>
-                    <p class="small text-secondary mt-3 mb-0">Demo booking: no payment is taken and no real ticket is issued.</p>
+                    <p id="ticketNote" class="small text-secondary mt-3 mb-0">Demo tickets are not valid for entry.</p>
                 </div>
             </aside>
         </div>

@@ -1,5 +1,5 @@
 // EVENTIFY - Login, Register, Profile and Contact pages (Mehmet).
-// FRONTEND DEMONSTRATION: there is no server. Passwords are never checked or
+// FRONTEND DEMONSTRATION: accounts are local. Passwords are never checked or
 // stored, and no e-mail is sent. Only the profile details stay in this browser.
 (function () {
     // Shown on the profile page until the visitor registers (Mehmet's sample user).
@@ -159,6 +159,9 @@
         byId("ticketCount").textContent = tickets.reduce((sum, ticket) => sum + ticket.quantity, 0);
         byId("ticketRows").append(...tickets.map(ticketRow));
         byId("noTickets").hidden = tickets.length > 0;
+        if (window.location.hash === "#tickets-tab" && window.bootstrap) {
+            bootstrap.Tab.getOrCreateInstance(byId("tickets-tab")).show();
+        }
         byId("savedCount").textContent = savedEvents.length;
         byId("savedList").append(...savedEvents.map(savedEventRow));
         byId("noSaved").hidden = savedEvents.length > 0;

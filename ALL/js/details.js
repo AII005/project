@@ -22,6 +22,9 @@
     const categoryName = event.categoryLabel.charAt(0) + event.categoryLabel.slice(1).toLowerCase();
     const city = event.location.split(",")[0];
     const hasPrice = event.price !== null;
+    const paid = event.price > 0;
+    const notice = document.getElementById("checkoutNotice");
+    const button = document.getElementById("reserveBtn");
 
     function ticketPrice(amount) {
         return amount === 0 ? "Free entry" : Eventify.formatMoney(amount);
@@ -95,15 +98,31 @@
         setText("tierName", event.ticketName || "General Admission");
         setText("unitPriceLabel", hasPrice
             ? ticketPrice(event.price) + (event.price ? " per ticket" : "") : "Price to be announced");
-        document.getElementById("qty").value = quantity;
-        setText("totalLabel", hasPrice ? ticketPrice(quantity * event.price) : "-");
-        document.getElementById("qtyMinus").disabled = !hasPrice || quantity === 1;
-        document.getElementById("qtyPlus").disabled = !hasPrice || quantity === MAX_TICKETS;
+        document.getElementById("ticketQuantity").hidden = !event.isFree;
+        document.getElementById("ticketTotal").hidden = !event.isFree;
 
-        const button = document.getElementById("reserveBtn");
-        button.disabled = !hasPrice;
-        button.textContent = !hasPrice ? "Tickets Not Available Yet"
-            : (event.isFree ? "Reserve Free Pass" : "Reserve Tickets");
+        if (paid) {
+            const link = document.getElementById("stripeLink");
+            // Only use the event's public test link. Stripe handles quantity and confirmation.
+            if (/^https:\/\/buy\.stripe\.com\/test_[a-zA-Z0-9]+$/.test(event.paymentLink)) {
+                link.href = event.paymentLink;
+                link.hidden = false;
+                button.hidden = true;
+                notice.hidden = false;
+                setText("ticketNote", "Stripe opens in a new tab. Your test confirmation appears there and is not saved to My Tickets.");
+            } else {
+                button.textContent = "Stripe test checkout unavailable";
+            }
+            return;
+        }
+        if (!event.isFree || event.price !== 0) return;
+
+        document.getElementById("qty").value = quantity;
+        document.getElementById("qtyMinus").disabled = quantity === 1;
+        document.getElementById("qtyPlus").disabled = quantity === MAX_TICKETS;
+        setText("totalLabel", "Free entry");
+        button.disabled = false;
+        button.textContent = "Reserve Free Pass";
     }
 
     function updateQuantity(change) {
@@ -112,22 +131,16 @@
         renderTickets();
     }
 
-    // Demo booking: saved in this browser and listed on the profile page. No payment is taken.
-    function reserve() {
-        const reference = "EVF-" + Math.floor(10000 + Math.random() * 90000);
-        const total = quantity * event.price;
-        const saved = Eventify.addTicket({
-            reference: reference, eventId: event.id, quantity: quantity, total: total
-        });
-        if (!saved) return;
-        setText("msgText", "Reserved " + quantity + " ticket(s) for " + event.title +
-            " (" + ticketPrice(total) + "). Ref: " + reference + ".");
-        document.getElementById("msg").hidden = false;
-    }
-
     document.getElementById("qtyMinus").addEventListener("click", () => updateQuantity(-1));
     document.getElementById("qtyPlus").addEventListener("click", () => updateQuantity(1));
-    document.getElementById("reserveBtn").addEventListener("click", reserve);
+    button.addEventListener("click", function () {
+        if (!event.isFree || event.price !== 0) return;
+        const reference = "EVF-" + Math.floor(10000 + Math.random() * 90000);
+        if (!Eventify.addTicket({ reference, eventId: event.id, quantity, total: 0 })) return;
+        setText("msgText", "Reserved " + quantity + (quantity === 1 ? " free pass" : " free passes") +
+            " for " + event.title + ". Ref: " + reference + ".");
+        document.getElementById("msg").hidden = false;
+    });
 
     // "Back to Events" returns to the previous EVENTIFY page when there is one.
     document.getElementById("backLink").addEventListener("click", function (e) {
