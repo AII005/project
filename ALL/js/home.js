@@ -21,33 +21,6 @@
     // ---- Featured event cards (ids from event-data.js) ----
     const FEATURED_IDS = [34, 35, 36];
 
-    function featuredLabel(event) {
-        if (event.isFree) return "Free Event";
-        return event.price === null && event.forStudents ? "Student Event" : Eventify.formatPrice(event);
-    }
-
-    function featuredCard(event) {
-        const card = document.createElement("a");
-        card.className = "event-card";
-        card.href = Eventify.detailsUrl(event);
-
-        const info = document.createElement("div");
-        info.className = "event-info";
-        const title = document.createElement("h3");
-        title.textContent = event.title;
-        const place = document.createElement("p");
-        place.textContent = event.location;
-        const date = document.createElement("p");
-        date.textContent = Eventify.formatEventDate(event);
-        const label = document.createElement("span");
-        label.className = "featured-label";
-        label.textContent = featuredLabel(event);
-
-        info.append(title, place, date, label);
-        card.append(Eventify.eventImage(event), info);
-        return card;
-    }
-
     document.getElementById("featuredEvents")
-        .append(...FEATURED_IDS.map(Eventify.getEvent).filter(Boolean).map(featuredCard));
+        .append(...FEATURED_IDS.map(Eventify.getEvent).filter(Boolean).map(Eventify.eventCard));
 })();

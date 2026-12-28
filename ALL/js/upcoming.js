@@ -79,7 +79,16 @@
             const price = document.createElement("span");
             price.className = "price-text";
             price.textContent = Eventify.formatPrice(event);
-            side.append(countdown, price, Eventify.planButton(event, render));
+            side.append(countdown, price);
+            if (Number(event.price) > 0 && !event.isFree) {
+                const buy = document.createElement("a");
+                buy.className = "btn btn-primary upcoming-buy-ticket";
+                buy.href = Eventify.detailsUrl(event);
+                buy.textContent = "Buy Ticket";
+                buy.setAttribute("aria-label", "Buy Ticket: " + event.title);
+                side.appendChild(buy);
+            }
+            side.append(Eventify.planButton(event, render));
 
             card.append(img, info, side);
             list.appendChild(card);

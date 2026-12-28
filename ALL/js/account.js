@@ -145,9 +145,7 @@
         // Real reservations and planner events; guests also see the sample ones.
         const tickets = Eventify.loadTickets().concat(loggedIn ? [] : SAMPLE_TICKETS)
             .filter(ticket => Eventify.getEvent(ticket.eventId));
-        const plannedIds = Eventify.loadPlanner().map(item => item.eventId).filter(Boolean);
-        const savedEvents = Array.from(new Set(plannedIds.concat(loggedIn ? [] : SAMPLE_SAVED_IDS)))
-            .map(Eventify.getEvent).filter(Boolean);
+        const savedEvents = Eventify.loadFavorites().map(Eventify.getEvent).filter(Boolean);
 
         byId("sampleNotice").hidden = Boolean(loggedIn);
         byId("fullName").value = account.name;
@@ -163,8 +161,11 @@
             bootstrap.Tab.getOrCreateInstance(byId("tickets-tab")).show();
         }
         byId("savedCount").textContent = savedEvents.length;
-        byId("savedList").append(...savedEvents.map(savedEventRow));
-        byId("noSaved").hidden = savedEvents.length > 0;
+        byId("favoritesList").append(...savedEvents.map(savedEventRow));
+        byId("noFavorites").hidden = savedEvents.length > 0;
+        if (window.location.hash === "#favorites-tab" && window.bootstrap) {
+            bootstrap.Tab.getOrCreateInstance(byId("favorites-tab")).show();
+        }
         showAccount();
 
         byId("profileForm").addEventListener("submit", function (e) {

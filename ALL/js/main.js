@@ -6,6 +6,7 @@ window.Eventify = (function () {
     const PLANNER_KEY = "eventify-planner";
     const TICKETS_KEY = "eventify-tickets";
     const ACCOUNT_KEY = "eventify-account";
+    const FAVORITES_KEY = "eventify-favorites";
     const SESSION_KEY = "eventify-session";
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
         "August", "September", "October", "November", "December"];
@@ -71,6 +72,11 @@ window.Eventify = (function () {
 
     function detailsUrl(event) {
         return "event-details.html?id=" + event.id;
+    }
+
+    // Paid events use server-side Stripe Checkout; individual Payment Links are not required.
+    function hasStripePaymentLink(event) {
+        return Number(event && event.price) > 0 && !event.isFree;
     }
 
     // Lower-case text without Turkish accents, e.g. "Lefkoşa" -> "lefkosa".
@@ -145,6 +151,18 @@ window.Eventify = (function () {
         }
         items.push({key: "e" + eventId, eventId: eventId, done: false, note: ""});
         return savePlanner(items);
+    }
+
+
+    // ---- Favorites (shared by every event card and My Profile) ----
+    function loadFavorites() { return readList(FAVORITES_KEY).map(Number); }
+    function isFavorite(eventId) { return loadFavorites().includes(Number(eventId)); }
+    function toggleFavorite(eventId) {
+        const ids = loadFavorites();
+        const id = Number(eventId);
+        const next = ids.includes(id) ? ids.filter(item => item !== id) : ids.concat(id);
+        writeStorage(FAVORITES_KEY, next);
+        return next.includes(id);
     }
 
     // ---- Demo ticket reservations (no real payment) ----
@@ -268,7 +286,7 @@ window.Eventify = (function () {
     function tagsFor(event) {
         const tags = document.createElement("div");
         tags.className = "event-tags";
-        if (event.forStudents) tags.appendChild(makeTag("For Students", "student-tag"));
+        if (event.forStudents) tags.appendChild(makeTag(event.category === "university" ? "University Event" : (event.isFree ? "Free for Students" : "For Students"), "student-tag"));
         if (event.isFree) tags.appendChild(makeTag("Free", "free-tag"));
         if (isPlanned(event.id)) tags.appendChild(makeTag("In My Planner", "saved-tag"));
         if (isPast(event)) tags.appendChild(makeTag("Past Event", "past-tag"));
@@ -288,6 +306,21 @@ window.Eventify = (function () {
         category.className = "event-category";
         category.textContent = event.categoryLabel;
 
+        const favorite = document.createElement("button");
+        favorite.type = "button";
+        favorite.className = "favorite-toggle" + (isFavorite(event.id) ? " is-favorite" : "");
+        favorite.setAttribute("aria-label", (isFavorite(event.id) ? "Remove from" : "Add to") + " favorites: " + event.title);
+        favorite.setAttribute("aria-pressed", String(isFavorite(event.id)));
+        favorite.textContent = isFavorite(event.id) ? "♥" : "♡";
+        favorite.addEventListener("click", function () {
+            const active = toggleFavorite(event.id);
+            favorite.classList.toggle("is-favorite", active);
+            favorite.setAttribute("aria-pressed", String(active));
+            favorite.setAttribute("aria-label", (active ? "Remove from" : "Add to") + " favorites: " + event.title);
+            favorite.textContent = active ? "♥" : "♡";
+            showToast(active ? "Added to My Favorites" : "Removed from My Favorites");
+        });
+
         const title = document.createElement("h3");
         title.textContent = event.title;
 
@@ -296,14 +329,19 @@ window.Eventify = (function () {
         const price = document.createElement("strong");
         price.textContent = formatPrice(event);
         const link = document.createElement("a");
+        const canBuy = Number(event.price) > 0 && !event.isFree;
+        // Paid upcoming events lead to the detail page's Stripe checkout action.
         link.href = detailsUrl(event);
-        link.textContent = event.price && !isPast(event) ? "Buy Ticket" : "Event Details";
+        link.textContent = canBuy ? "Buy Ticket" : "Event Details";
         link.setAttribute("aria-label", link.textContent + ": " + event.title);
         bottom.append(price, link);
 
         info.append(category, title, infoLine("calendar", formatEventDate(event)),
             infoLine("pin", event.location), tagsFor(event), bottom);
-        card.append(eventImage(event), info);
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "event-image-wrap";
+        imageWrap.append(eventImage(event), favorite);
+        card.append(imageWrap, info);
         return card;
     }
 
@@ -409,11 +447,12 @@ window.Eventify = (function () {
 
     return {
         MONTHS, readStorage, writeStorage,
-        getEvent, eventDate, isPast, sortForListing, detailsUrl,
+        getEvent, eventDate, isPast, sortForListing, detailsUrl, hasStripePaymentLink,
         normalizeText, locationMatches, matchesSearch,
         formatDate, formatTime, formatEventDate, formatMoney, formatPrice, sameDay,
         loadPlanner, savePlanner, isPlanned, togglePlanned,
         loadTickets, addTicket, getAccount, saveAccount, isLoggedIn, setLoggedIn,
+        loadFavorites, isFavorite, toggleFavorite,
         icon, infoLine, starRow, eventImage, setEventImage, tagsFor, eventCard, planButton, showToast
     };
 })();

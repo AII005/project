@@ -3,15 +3,22 @@
 
 /* PAGE HEADER */
 .page-header {
-    margin: 0 1%;
-    padding: 55px 6%;
-    border-radius: 0 0 20px 20px;
+    margin: 0;
+    width: 100%;
+    min-height: 190px;
+    box-sizing: border-box;
+    padding: 42px max(4%, calc((100% - 1320px) / 2));
+    border-radius: 0;
     color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background-image:
         linear-gradient(90deg, rgba(23, 37, 84, 0.92), rgba(23, 37, 84, 0.55)),
         url("../images/festival.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center center;
+    background-repeat: no-repeat;
 }
 
 .page-header h1 {
@@ -26,9 +33,9 @@
 }
 
 .page-section {
-    width: 90%;
-    max-width: 1400px;
-    margin: 35px auto 50px;
+    width: min(92%, 1240px);
+    max-width: 1240px;
+    margin: 32px auto 50px;
 }
 
 .panel {
@@ -41,7 +48,7 @@
 /* ===================== CALENDAR PAGE ===================== */
 .calendar-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
     gap: 25px;
     align-items: start;
 }
@@ -221,14 +228,14 @@
 
 .upcoming-card {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) auto;
+    grid-template-columns: 200px minmax(0, 1fr) 220px;
     gap: 22px;
     align-items: center;
     background: #fff;
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
-    padding-right: 22px;
+    padding-right: 18px;
 }
 
 .upcoming-card img {
@@ -311,14 +318,17 @@
 
 .stat-card strong {
     display: block;
-    font-size: 28px;
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.2;
     color: var(--navy);
     margin-top: 6px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .planner-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
     gap: 25px;
     align-items: start;
 }
@@ -708,4 +718,382 @@
 
 .event-link:hover {
     color: var(--pink);
+}
+
+
+/* Final layout alignment: planner, calendar and upcoming pages share the
+   same full-width hero and centered content width as the rest of EVENTIFY. */
+.page-header { min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
+.planner-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat-card { min-width: 0; overflow: hidden; }
+.stat-card strong { max-width: 100%; }
+.calendar-layout, .planner-layout { min-width: 0; }
+.calendar-layout > *, .planner-layout > * { min-width: 0; }
+.upcoming-card > * { min-width: 0; }
+.upcoming-card .upcoming-side { padding: 12px 0; }
+
+@media (max-width: 1100px) {
+    .planner-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .upcoming-card { grid-template-columns: 170px minmax(0, 1fr); padding-right: 0; }
+    .upcoming-side { grid-column: 1 / -1; padding: 0 18px 18px !important; }
+}
+@media (max-width: 700px) {
+    .page-header { min-height: 160px; padding: 35px 5%; }
+    .page-header h1 { font-size: 30px; }
+    .page-section { width: 92%; margin-top: 24px; }
+    .planner-stats { gap: 12px; }
+    .stat-card { padding: 15px; }
+    .stat-card strong { font-size: 22px; }
+    .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+    .calendar-day { min-height: 62px; }
+}
+
+/* ---------------------------------------------------------
+   FINAL SHARED PAGE LAYOUT — Calendar, Planner, Upcoming, Reviews
+   Keeps the existing EVENTIFY theme and page functionality intact.
+   --------------------------------------------------------- */
+.page-header {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 190px;
+    padding: 48px max(4%, calc((100% - 1240px) / 2));
+}
+
+.page-header h1,
+.page-header p {
+    max-width: 760px;
+}
+
+.page-section {
+    width: min(92%, 1240px);
+    max-width: 1240px;
+    margin: 30px auto 48px;
+    box-sizing: border-box;
+}
+
+.page-section > *,
+.calendar-layout > *,
+.planner-layout > *,
+.feedback-layout > * {
+    min-width: 0;
+}
+
+.panel {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Calendar */
+.calendar-layout {
+    grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
+    gap: 24px;
+}
+.calendar-layout .panel {
+    padding: 22px;
+}
+.calendar-grid,
+.weekdays {
+    width: 100%;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.calendar-day {
+    min-width: 0;
+}
+.day-list {
+    overflow-wrap: anywhere;
+}
+
+/* Upcoming events */
+.upcoming-card {
+    grid-template-columns: 200px minmax(0, 1fr) 220px;
+    min-width: 0;
+    padding-right: 18px;
+}
+.upcoming-card > img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+.upcoming-card > div {
+    min-width: 0;
+}
+.upcoming-side {
+    padding: 12px 0;
+}
+.countdown {
+    max-width: 100%;
+    flex-wrap: nowrap;
+}
+.countdown div {
+    min-width: 48px;
+}
+
+/* Planner */
+.planner-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.planner-layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    gap: 24px;
+}
+.stat-card {
+    min-width: 0;
+    overflow: hidden;
+}
+.stat-card strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(19px, 2vw, 27px);
+}
+.plan-item {
+    grid-template-columns: auto 90px minmax(0, 1fr) auto;
+}
+.plan-item > div {
+    min-width: 0;
+}
+.note-input {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Reviews and feedback */
+.feedback-layout {
+    grid-template-columns: minmax(280px, .95fr) minmax(0, 1.9fr);
+    gap: 24px;
+}
+.feedback-layout .panel {
+    min-width: 0;
+}
+.reviews-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.review-filter {
+    max-width: 100%;
+}
+.review-card,
+.review-head {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+    .calendar-layout,
+    .planner-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .feedback-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .upcoming-card {
+        grid-template-columns: 180px minmax(0, 1fr);
+        padding-right: 0;
+    }
+    .upcoming-side {
+        grid-column: 1 / -1;
+        padding: 0 18px 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-header {
+        min-height: 155px;
+        padding: 34px 5%;
+    }
+    .page-header h1 {
+        font-size: 29px;
+    }
+    .page-header p {
+        font-size: 16px;
+    }
+    .page-section {
+        width: 92%;
+        margin: 22px auto 36px;
+    }
+    .planner-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .stat-card {
+        padding: 15px;
+    }
+    .stat-card strong {
+        font-size: 21px;
+    }
+    .calendar-layout .panel,
+    .planner-layout .panel,
+    .feedback-layout .panel {
+        padding: 16px;
+    }
+    .calendar-day {
+        min-height: 58px;
+        padding: 5px;
+    }
+    .upcoming-card {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 12px;
+    }
+    .upcoming-card > img {
+        height: 125px;
+    }
+    .upcoming-card > div:not(.upcoming-side) {
+        padding: 10px 10px 0 0;
+    }
+    .upcoming-side {
+        padding: 0 12px 14px;
+    }
+    .countdown {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .rating-summary {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .planner-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .plan-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+    .plan-item img,
+    .plan-item .custom-thumb {
+        display: none;
+    }
+    .plan-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .upcoming-card {
+        grid-template-columns: 1fr;
+    }
+    .upcoming-card > img {
+        height: 190px;
+    }
+    .upcoming-card > div:not(.upcoming-side) {
+        padding: 0 14px;
+    }
+}
+
+
+/* Shared EVENTIFY category-page visual alignment for planning pages */
+.page-header h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.page-header p {
+    line-height: 1.45;
+}
+.page-section {
+    width: min(92%, 1240px);
+    margin: 32px auto 50px;
+}
+.panel,
+.stat-card,
+.upcoming-card {
+    border: 1px solid rgba(23, 37, 84, 0.06);
+}
+.upcoming-card {
+    grid-template-columns: 200px minmax(0, 1fr) 220px;
+}
+.upcoming-card > img {
+    display: block;
+    height: 160px;
+    object-fit: cover;
+}
+.upcoming-buy-ticket {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    text-decoration: none;
+}
+@media (max-width: 1000px) {
+    .upcoming-card { grid-template-columns: 160px minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .page-header { min-height: 160px; padding: 34px 5%; }
+    .page-header h1 { font-size: 30px; }
+    .upcoming-card { grid-template-columns: 1fr; }
+    .upcoming-card > img { height: 190px; }
+}
+
+.day-event-item .small-button {
+    display: inline-flex;
+    width: fit-content;
+    margin: 7px 8px 0 0;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.day-event-item .small-button:hover { filter: brightness(.94); }
+
+/* Shared category-page heading: no image/blue banner, matching Concerts/Festivals. */
+.planning-heading {
+    width: min(92%, 1320px);
+    max-width: 1320px;
+    margin: 42px auto 28px;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    background-image: none !important;
+    color: var(--navy);
+    display: block;
+}
+
+.planning-heading .eyebrow {
+    color: var(--pink);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.planning-heading h1 {
+    color: var(--navy);
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.12;
+    margin: 0 0 10px;
+}
+
+.planning-heading p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+.page-section {
+    width: min(92%, 1320px);
+    max-width: 1320px;
+    margin: 28px auto 50px;
+}
+
+@media (max-width: 575px) {
+    .planning-heading {
+        margin-top: 30px;
+    }
+    .planning-heading h1 {
+        font-size: 36px;
+    }
+    .planning-heading p {
+        font-size: 17px;
+    }
 }

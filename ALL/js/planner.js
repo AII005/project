@@ -68,8 +68,12 @@
         document.getElementById("statUpcoming").textContent =
             rows.filter(row => !row.item.done && !row.info.past).length;
         document.getElementById("statDone").textContent = rows.filter(row => row.item.done).length;
-        document.getElementById("statBudget").textContent =
-            Eventify.formatMoney(rows.reduce((sum, row) => sum + row.info.budget, 0));
+        const totalBudget = rows.reduce((sum, row) => sum + row.info.budget, 0);
+        const budgetSummary = document.getElementById("statBudget");
+        budgetSummary.textContent = totalBudget >= 1000000
+            ? new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(totalBudget) + " TL"
+            : Eventify.formatMoney(totalBudget);
+        budgetSummary.title = Eventify.formatMoney(totalBudget);
 
         planList.innerHTML = "";
         emptyPlanner.hidden = rows.length > 0;

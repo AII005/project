@@ -97,7 +97,15 @@
             const where = Eventify.infoLine("pin", event.location);
             const price = Eventify.infoLine("tag", Eventify.formatPrice(event));
 
-            info.append(category, title, when, where, price, Eventify.planButton(event, renderSelectedDay));
+            info.append(category, title, when, where, price);
+            if (Number(event.price) > 0 && !event.isFree && !Eventify.isPast(event)) {
+                const buy = document.createElement("a");
+                buy.className = "small-button";
+                buy.href = Eventify.detailsUrl(event);
+                buy.textContent = "Buy Ticket";
+                info.appendChild(buy);
+            }
+            info.appendChild(Eventify.planButton(event, renderSelectedDay));
             item.append(img, info);
             selectedEvents.appendChild(item);
         });

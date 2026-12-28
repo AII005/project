@@ -6,10 +6,11 @@
     <title>Search Events - EVENTIFY</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/events.css">
+    <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 <header class="site-header">
-    <a class="logo" href="homepage.html"><h2>EVENT<span>IFY</span></h2></a>
+    <a class="logo" href="homepage.html"><img class="brand-mark" src="images/eventify-icon.png" alt=""><h2>EVENT<span>IFY</span></h2></a>
     <button class="menu-button" type="button" aria-label="Open or close the menu" aria-expanded="false">
         <span></span><span></span><span></span>
     </button>
@@ -24,7 +25,8 @@
                 <a href="calendar.html">Event Calendar</a>
                 <a href="free.html">Free Events</a>
                 <a href="paid.html">Paid Events</a>
-            </div>
+            
+                            </div>
         </div>
         <a href="concert.html">Concerts</a>
         <a href="festival.html">Festivals</a>
@@ -34,7 +36,9 @@
             <button class="nav-toggle" type="button" aria-expanded="false">More</button>
             <div class="nav-menu">
                 <a href="competitions.html">Competitions</a>
-                <a href="student-events.html">Student Events</a>
+                <a href="cinema.html">Cinema</a>
+                <a href="theatre.html">Theatre</a>
+                                <a href="student-events.html">University Events</a>
                 <a href="planner.html">My Planner</a>
                 <a href="feedback.html">Reviews</a>
                 <a href="contact.html">Contact Us</a>
@@ -92,9 +96,60 @@
 </main>
 
 <footer class="site-footer">
-    <h2>EVENTIFY</h2>
-    <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
-    <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+    <div class="footer-brand">
+        <h2>EVENTIFY</h2>
+        <p>CYPRUS EVENTS AND ACTIVITIES WEBSITE</p>
+    </div>
+    <section class="footer-team" aria-labelledby="footer-team-title">
+        <h2 id="footer-team-title">Our Team</h2>
+        <div class="footer-team-grid">
+            <article class="team-member">
+            <img class="team-photo" src="images/gokay.jpg" alt="Gökay">
+            <h3>Gökay</h3>
+            <p class="team-role">Main Website & Event Navigation</p>
+            <p class="team-responsibilities">
+                Home Page, About Us, All Events, Search Events
+            </p>
+        </article>
+        <article class="team-member">
+            <img class="team-photo" src="images/huseyin.png" alt="Hüseyin">
+            <h3>Hüseyin</h3>
+            <p class="team-role">Entertainment & Event Discovery</p>
+            <p class="team-responsibilities">Concerts, Festivals, Free Events, Paid Events</p>
+        </article>
+
+        <article class="team-member">
+            <img class="team-photo" src="images/nehir.jpg" alt="Nehir">
+            <h3>Nehir</h3>
+            <p class="team-role">Academic, Professional & Competitive Events</p>
+            <p class="team-responsibilities">Conferences, Hackathons, Competitions, University Events</p>
+        </article>
+
+        <article class="team-member">
+            <img class="team-photo" src="images/raif.jpg" alt="Raif">
+            <h3>Raif</h3>
+            <p class="team-role">Event Details & Ticketing</p>
+            <p class="team-responsibilities">Event Details, Locations, Ticket Information, Ticket Prices</p>
+        </article>
+
+        <article class="team-member">
+            <img class="team-photo" src="images/mehmet.jpg" alt="Mehmet">
+            <h3>Mehmet</h3>
+            <p class="team-role">User Account & Support</p>
+            <p class="team-responsibilities">Login, Register, User Profile, Contact Us</p>
+        </article>
+
+        <article class="team-member">
+            <img class="team-photo" src="images/ibrahim.jpg" alt="İbrahim">
+            <h3>İbrahim</h3>
+            <p class="team-role">Event Planning & User Engagement</p>
+            <p class="team-responsibilities">Event Calendar, Upcoming Events, Favorite Events, Event Reviews</p>
+        </article>
+        </div>
+    </section>
+    <div class="footer-bottom">
+        <p>© 2026 EVENTIFY. All Rights Reserved.</p>
+    </div>
 </footer>
 
 <script src="js/event-data.js"></script>

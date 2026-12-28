@@ -588,3 +588,57 @@ img.category-image {
         transition: none !important;
     }
 }
+
+
+/* EVENTIFY brand mark and cross-category favorites */
+.logo { display:flex; align-items:center; gap:9px; }
+.brand-mark { width:38px; height:38px; object-fit:cover; border-radius:9px; }
+.event-image-wrap { position:relative; width:100%; }
+.event-image-wrap > img { display:block; width:100%; height:230px; object-fit:cover; }
+.favorite-toggle { position:absolute; top:12px; right:12px; z-index:2; width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.96); color:#172554; font-size:26px; line-height:1; box-shadow:0 2px 10px rgba(0,0,0,.18); cursor:pointer; }
+.favorite-toggle.is-favorite { color:#e91e50; }
+.favorite-toggle:hover { transform:scale(1.07); }
+.event-image-wrap .event-image { width:100%; }
+.contact-map { overflow:hidden; border-radius:14px; border:1px solid var(--border); box-shadow:var(--shadow); }
+.contact-map iframe { display:block; width:100%; height:360px; border:0; }
+.category-page .event-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:991px){ .category-page .event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:575px){ .category-page .event-grid { grid-template-columns:1fr; } }
+.detail-favorite { position: static; flex: 0 0 auto; }
+
+
+/* Shared team section in the footer on every EVENTIFY page */
+.site-footer { padding: 42px 5% 18px; }
+.footer-brand { text-align: center; margin-bottom: 30px; }
+.footer-brand h2 { margin: 0 0 7px; }
+.footer-brand p { margin: 0; }
+.footer-team { max-width: 1160px; margin: 0 auto; }
+.footer-team > h2 { text-align: center; margin: 0 0 24px; font-size: 1.55rem; }
+.footer-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.team-member { min-width: 0; padding: 20px 16px; text-align: center; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(255,255,255,.07); }
+.team-photo-placeholder { width: 92px; height: 92px; margin: 0 auto 13px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(255,255,255,.55); border-radius: 50%; color: #dbeafe; font-size: .78rem; }
+.team-member h3 { margin: 0 0 8px; color: #fff; font-size: 1.12rem; }
+.team-role { margin: 0 0 8px; color: #f9a8d4; font-weight: 700; }
+.team-responsibilities { margin: 0; color: #dbeafe; font-size: .86rem; line-height: 1.5; }
+.footer-bottom { margin-top: 30px; padding-top: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,.2); }
+.footer-bottom p { margin: 0; }
+@media (max-width: 760px) { .footer-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .footer-team-grid { grid-template-columns: 1fr; } }
+
+
+/* Desktop navigation spacing for wide pages with all account controls visible. */
+@media (min-width: 1051px) {
+    .site-header { justify-content: space-between; gap: 14px; padding-left: 3%; padding-right: 3%; }
+    .site-header nav { gap: clamp(9px, 1vw, 16px); flex: 1; }
+    .site-header nav a, .site-header .user-menu a, .nav-toggle { font-size: 14px; white-space: nowrap; }
+    .site-header .user-menu { gap: 12px; flex-shrink: 0; }
+    .logo { flex-shrink: 0; }
+}
+.team-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+}
