@@ -8,7 +8,6 @@
 //   date         "YYYY-MM-DDTHH:MM" (local time)
 //   timeTba      true when the start time has not been announced
 //   price        price in TL, 0 = free, null = not announced yet
-//   paymentLink  public Stripe Sandbox payment link for this event
 //   isFree       true for free events
 //   forStudents  true for student events
 //   isCompetition  true when the event is also listed on the Competitions page
@@ -16,25 +15,22 @@
 //   detailImage  optional larger image for the Event Details page
 //   ages, about, availability, ticketName, schedule  optional detail information
 
-window.EVENTIFY_EVENTS = [
+const eventifyCatalogue = [
 
     // ---------- Main website events (Gökay) ----------
     {
         id: 1, title: "Live Music Concert", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-18T21:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_6oU7sK4NaewC3pnerHbAs01",
         price: 550, isFree: false, forStudents: false, image: "images/concert.jpg"
     },
     {
         id: 2, title: "Cyprus Music Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-20T19:00", location: "Nicosia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_9B66oGcfCgEKf852IZbAs02",
         price: 750, isFree: false, forStudents: false, image: "images/festival.jpg"
     },
     {
         id: 3, title: "Theatre Night", category: "theatre", categoryLabel: "THEATRE",
         date: "2026-12-22T20:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_9B65kC2F21JQ9NL97nbAs03",
         price: 400, isFree: false, forStudents: false, image: "images/theatre.jpg"
     },
     {
@@ -45,7 +41,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 5, title: "Comedy Night", category: "standup", categoryLabel: "STAND UP",
         date: "2026-12-26T21:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_eVqdR8cfCewCcZX3N3bAs04",
         price: 350, isFree: false, forStudents: false, image: "images/standup.jpg"
     },
     {
@@ -58,13 +53,11 @@ window.EVENTIFY_EVENTS = [
     {
         id: 7, title: "New Year's Eve Party", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-31T22:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_00wdR82F20FM5xv6ZfbAs05",
         price: 900, isFree: false, forStudents: false, image: "images/festival.jpg"
     },
     {
         id: 8, title: "Jazz Evening", category: "concert", categoryLabel: "CONCERT",
         date: "2027-01-09T20:30", location: "Nicosia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_dRm7sK0wUcoue415VbbAs06",
         price: 300, isFree: false, forStudents: true, image: "images/concert.jpg"
     },
     {
@@ -75,13 +68,11 @@ window.EVENTIFY_EVENTS = [
     {
         id: 10, title: "AI & Startups Summit", category: "conference", categoryLabel: "CONFERENCE",
         date: "2027-01-22T10:00", location: "Nicosia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_28E5kCdjGbkqf85bfvbAs07",
         price: 250, isFree: false, forStudents: true, image: "images/conference.jpg"
     },
     {
         id: 11, title: "Classic Theatre: Hamlet", category: "theatre", categoryLabel: "THEATRE",
         date: "2027-02-05T20:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_bJefZga7udsyaRP1EVbAs08",
         price: 450, isFree: false, forStudents: false, image: "images/theatre.jpg"
     },
     {
@@ -97,7 +88,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 14, title: "Startup Pitch Night", category: "conference", categoryLabel: "CONFERENCE",
         date: "2026-12-05T18:30", location: "Nicosia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_28E7sKcfC6064tr4R7bAs09",
         price: 150, isFree: false, forStudents: true, image: "images/conference.jpg"
     },
 
@@ -105,7 +95,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 15, title: "Live Music Night", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-18T21:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_28E7sKa7u606bVTerHbAs0a",
         price: 550, isFree: false, forStudents: false,
         image: "images/concert1.jpg", detailImage: "images/live-music-night.jpg",
         ages: "18+",
@@ -137,7 +126,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 17, title: "Cyprus Rock Concert", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-22T21:30", location: "Famagusta, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_00w9ASa7udsye4183jbAs0b",
         price: 650, isFree: false, forStudents: false, image: "images/concert3.jpg"
     },
     {
@@ -148,7 +136,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 19, title: "Jazz on Stage", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-26T20:30", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_9B65kC7Zmagmf8597nbAs00",
         price: 400, isFree: false, forStudents: false, image: "images/concert5.jpg"
     },
     {
@@ -159,13 +146,11 @@ window.EVENTIFY_EVENTS = [
     {
         id: 21, title: "Pop Music Live", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-30T21:00", location: "Guzelyurt, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_9B66oGfrO4W2aRP0ARbAs0c",
         price: 500, isFree: false, forStudents: false, image: "images/concert7.jpg"
     },
     {
         id: 22, title: "New Year Music Night", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-31T22:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_bJedR8enK0FMf8583jbAs0d",
         price: 900, isFree: false, forStudents: false, image: "images/concert8.jpg"
     },
     {
@@ -176,7 +161,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 24, title: "Winter Symphony", category: "concert", categoryLabel: "CONCERT",
         date: "2027-01-05T20:30", location: "Famagusta, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_8x2cN47Zm9ci1hf0ARbAs0e",
         price: 700, isFree: false, forStudents: false, image: "images/concert10.jpg"
     },
 
@@ -184,7 +168,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 25, title: "Cyprus Culture Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-20T18:00", location: "Nicosia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_eVq4gyfrO74ae4197nbAs0f",
         price: 750, isFree: false, forStudents: false,
         image: "images/festival1.jpg", detailImage: "images/cyprus-culture-festival.jpg",
         ages: "All Ages",
@@ -206,7 +189,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 27, title: "Winter Lights Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-24T17:00", location: "Famagusta, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_bJe7sK1AYbkq7FD2IZbAs0g",
         price: 300, isFree: false, forStudents: false, image: "images/festival3.jpg"
     },
     {
@@ -217,7 +199,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 29, title: "Traditional Arts Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2026-12-28T16:00", location: "Guzelyurt, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_14AaEW1AYfAG4trerHbAs0h",
         price: 450, isFree: false, forStudents: false, image: "images/festival5.jpg"
     },
     {
@@ -228,7 +209,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 31, title: "Cyprus Film Festival", category: "festival", categoryLabel: "FESTIVAL",
         date: "2027-01-02T19:00", location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_00w6oG5Redsy3pn6ZfbAs0i",
         price: 600, isFree: false, forStudents: false, image: "images/festival7.jpg"
     },
     {
@@ -247,7 +227,6 @@ window.EVENTIFY_EVENTS = [
     {
         id: 34, title: "İkiye On Kala", category: "concert", categoryLabel: "CONCERT",
         date: "2026-12-19T00:00", timeTba: true, location: "Kyrenia, Cyprus",
-        paymentLink: "https://buy.stripe.com/test_bJecN4enK4W22ljgzPbAs0j",
         price: 1000, isFree: false, forStudents: false, image: "images/resim1.png"
     },
     {
@@ -335,3 +314,64 @@ window.EVENTIFY_EVENTS = [
     {"id": 208, "title": "Cyprus Laugh Festival", "category": "standup", "categoryLabel": "STAND UP", "date": "2027-03-15T21:00", "location": "Famagusta, Cyprus", "price": 350, "isFree": false, "forStudents": true, "image": "images/standup.jpg", "demoSample": true},
     {"id": 209, "title": "Late Night Comedy", "category": "standup", "categoryLabel": "STAND UP", "date": "2027-04-16T19:00", "location": "Iskele, Cyprus", "price": 0, "isFree": true, "forStudents": false, "image": "images/standup.jpg", "demoSample": true}
 ];
+
+// Public test links for the group website. Use only a link with the current unit price.
+const eventifyLinks = {
+    1: { url: "https://buy.stripe.com/test_bJe3cvarB4vLfGVciqa7C01", linkId: "plink_1UrlcCHpkg1TPQ8wK33BYk5p", price: 550 },
+    2: { url: "https://buy.stripe.com/test_5kQeVdarB8M1gKZ5U2a7C02", linkId: "plink_1UrlcFHpkg1TPQ8w6ui4BKkn", price: 750 },
+    3: { url: "https://buy.stripe.com/test_7sY6oHeHR0fvdyN96ea7C03", linkId: "plink_1UrlcJHpkg1TPQ8wr5U55CiD", price: 400 },
+    5: { url: "https://buy.stripe.com/test_6oU9AT43d2nD9ix1DMa7C04", linkId: "plink_1UrlcOHpkg1TPQ8wnVHub402", price: 350 },
+    7: { url: "https://buy.stripe.com/test_eVqfZh9nx0fv66l82aa7C05", linkId: "plink_1UrlcRHpkg1TPQ8wAppwSjFC", price: 900 },
+    8: { url: "https://buy.stripe.com/test_3cIfZhdDNfap2U982aa7C06", linkId: "plink_1UrlcVHpkg1TPQ8wCe0wtCCI", price: 300 },
+    10: { url: "https://buy.stripe.com/test_6oUdR99nx1jz0M196ea7C07", linkId: "plink_1UrlcZHpkg1TPQ8woqGmVTeW", price: 250 },
+    11: { url: "https://buy.stripe.com/test_00w5kD2Z9aU9dyN2HQa7C09", linkId: "plink_1UrlcfHpkg1TPQ8w7Kjy3vHv", price: 450 },
+    14: { url: "https://buy.stripe.com/test_bJe28r2Z91jz7apbema7C08", linkId: "plink_1UrlccHpkg1TPQ8wXBsHFde2", price: 150 },
+    15: { url: "https://buy.stripe.com/test_00w4gzdDN4vL9ix4PYa7C00", linkId: "plink_1UrlbqHpkg1TPQ8w8ixdFY9S", price: 550 },
+    17: { url: "https://buy.stripe.com/test_aFa6oHdDN2nD66leqya7C0a", linkId: "plink_1UrlciHpkg1TPQ8w0LZvTlBk", price: 650 },
+    19: { url: "https://buy.stripe.com/test_3cI5kDbvFfap1Q5aaia7C0b", linkId: "plink_1UrlclHpkg1TPQ8whTtSWn2H", price: 400 },
+    21: { url: "https://buy.stripe.com/test_7sY6oHczJbYdgKZaaia7C0c", linkId: "plink_1UrlcoHpkg1TPQ8wEyQ9c8kj", price: 500 },
+    22: { url: "https://buy.stripe.com/test_8x28wP6bl6DTamB4PYa7C0e", linkId: "plink_1UrlcvHpkg1TPQ8wC33GLC6r", price: 900 },
+    24: { url: "https://buy.stripe.com/test_00wbJ1eHR9Q52U94PYa7C0d", linkId: "plink_1UrlcrHpkg1TPQ8wCxl39AEK", price: 700 },
+    25: { url: "https://buy.stripe.com/test_8x29AT8jt2nDbqF82aa7C0f", linkId: "plink_1UrlcyHpkg1TPQ8wf0Mm1f7m", price: 750 },
+    27: { url: "https://buy.stripe.com/test_00w7sLfLV7HXbqFfuCa7C0g", linkId: "plink_1Urld2Hpkg1TPQ8wXaDka3oD", price: 300 },
+    29: { url: "https://buy.stripe.com/test_eVq6oHfLV1jz66laaia7C0i", linkId: "plink_1Urld9Hpkg1TPQ8wtyDw9j3X", price: 450 },
+    31: { url: "https://buy.stripe.com/test_fZudR9bvF1jz9ix2HQa7C0h", linkId: "plink_1Urld6Hpkg1TPQ8wdMNlqiGe", price: 600 },
+    34: { url: "https://buy.stripe.com/test_dRm8wP2Z95zP66l1DMa7C0k", linkId: "plink_1UrldIHpkg1TPQ8wddM2kTko", price: 1000 },
+    101: { url: "https://buy.stripe.com/test_aFa7sL7fp2nDgKZdmua7C0j", linkId: "plink_1UrldEHpkg1TPQ8w4TMhQLL8", price: 200 },
+    102: { url: "https://buy.stripe.com/test_00wbJ19nx2nD8etgyGa7C0l", linkId: "plink_1UrldKHpkg1TPQ8wvFxlmDQM", price: 250 },
+    104: { url: "https://buy.stripe.com/test_28E14nbvFaU91Q54PYa7C0m", linkId: "plink_1UrldQHpkg1TPQ8wAZW5Xz7X", price: 350 },
+    105: { url: "https://buy.stripe.com/test_7sYaEX6blfap1Q582aa7C0o", linkId: "plink_1UrldWHpkg1TPQ8wKjxKPJaC", price: 400 },
+    107: { url: "https://buy.stripe.com/test_28E6oHdDNget3Yd96ea7C0n", linkId: "plink_1UrldTHpkg1TPQ8wwdouJzqO", price: 500 },
+    108: { url: "https://buy.stripe.com/test_bJe28rbvF7HXeCReqya7C0p", linkId: "plink_1UrldcHpkg1TPQ8wfC5o6X7W", price: 150 },
+    121: { url: "https://buy.stripe.com/test_fZubJ10R1d2h3Yd4PYa7C0r", linkId: "plink_1UrldkHpkg1TPQ8w5RH83Lmo", price: 200 },
+    122: { url: "https://buy.stripe.com/test_9B628rfLV7HXgKZgyGa7C0q", linkId: "plink_1UrldhHpkg1TPQ8wyMRtNwOu", price: 250 },
+    124: { url: "https://buy.stripe.com/test_7sYdR92Z9aU966l3LUa7C0u", linkId: "plink_1UrldvHpkg1TPQ8w2WO8H0Oy", price: 350 },
+    125: { url: "https://buy.stripe.com/test_6oU8wPczJ7HX1Q52HQa7C0t", linkId: "plink_1UrldsHpkg1TPQ8w0JCgxqvH", price: 400 },
+    127: { url: "https://buy.stripe.com/test_aFa14n57h1jz7apciqa7C0s", linkId: "plink_1UrldpHpkg1TPQ8wvJQR9ib3", price: 500 },
+    128: { url: "https://buy.stripe.com/test_9B65kDarB5zP7apbema7C0v", linkId: "plink_1UrldyHpkg1TPQ8wCefozQt1", price: 150 },
+    141: { url: "https://buy.stripe.com/test_bJe9AT1V5bYd2U9dmua7C0x", linkId: "plink_1Urle6Hpkg1TPQ8wqrSzYQNx", price: 200 },
+    142: { url: "https://buy.stripe.com/test_4gM28rbvF9Q566lgyGa7C0w", linkId: "plink_1Urle2Hpkg1TPQ8wrFgEAZrg", price: 250 },
+    144: { url: "https://buy.stripe.com/test_28EfZharB5zP1Q51DMa7C0z", linkId: "plink_1UrleDHpkg1TPQ8wcvd8farP", price: 350 },
+    145: { url: "https://buy.stripe.com/test_bJedR96bl3rH0M1fuCa7C0A", linkId: "plink_1UrleGHpkg1TPQ8wWBG0jEqQ", price: 400 },
+    147: { url: "https://buy.stripe.com/test_cNidR9gPZ5zP66l1DMa7C0y", linkId: "plink_1Urle9Hpkg1TPQ8wXEy5hEnz", price: 500 },
+    148: { url: "https://buy.stripe.com/test_7sY3cv7fpget2U996ea7C0B", linkId: "plink_1UrleKHpkg1TPQ8wEtvZ75RK", price: 150 },
+    151: { url: "https://buy.stripe.com/test_28EbJ1dDNbYddyN4PYa7C0D", linkId: "plink_1UrleRHpkg1TPQ8wPSRUpVtu", price: 200 },
+    152: { url: "https://buy.stripe.com/test_dRmfZh1V50fv7ap1DMa7C0C", linkId: "plink_1UrleOHpkg1TPQ8waH3WeiYN", price: 250 },
+    154: { url: "https://buy.stripe.com/test_eVqcN5gPZ1jz8et3LUa7C0G", linkId: "plink_1UrleaHpkg1TPQ8w1oooVMzo", price: 350 },
+    155: { url: "https://buy.stripe.com/test_bJe4gzeHR5zPcuJ4PYa7C0F", linkId: "plink_1UrleXHpkg1TPQ8weC4MUVF4", price: 400 },
+    157: { url: "https://buy.stripe.com/test_9B6fZh1V51jz9ixgyGa7C0E", linkId: "plink_1UrleUHpkg1TPQ8w0Q9Z4C9U", price: 500 },
+    158: { url: "https://buy.stripe.com/test_5kQ7sL57h2nDgKZ0zIa7C0H", linkId: "plink_1UrledHpkg1TPQ8wV7AAEO5o", price: 150 },
+    201: { url: "https://buy.stripe.com/test_5kQ6oH1V5e6lcuJfuCa7C0I", linkId: "plink_1UrlehHpkg1TPQ8wN6iqsdfc", price: 250 },
+    202: { url: "https://buy.stripe.com/test_5kQcN57fp9Q5eCR6Y6a7C0J", linkId: "plink_1UrlelHpkg1TPQ8wg3QgzmlU", price: 300 },
+    204: { url: "https://buy.stripe.com/test_8x2eVdczJbYd7ap3LUa7C0K", linkId: "plink_1UrleoHpkg1TPQ8w9WUC8bhE", price: 400 },
+    205: { url: "https://buy.stripe.com/test_14A5kDeHR3rHcuJgyGa7C0L", linkId: "plink_1UrlesHpkg1TPQ8wACGJ1zkP", price: 200 },
+    207: { url: "https://buy.stripe.com/test_6oU6oH9nx7HX0M182aa7C0M", linkId: "plink_1UrlevHpkg1TPQ8wVuRL2VMT", price: 300 },
+    208: { url: "https://buy.stripe.com/test_14A6oHdDN8M19ix6Y6a7C0N", linkId: "plink_1UrlezHpkg1TPQ8wIpjkyAb2", price: 350 }
+};
+for (const item of eventifyCatalogue) {
+    const checkout = eventifyLinks[item.id];
+    if (checkout && checkout.price === item.price && !item.isFree) item.checkout = checkout;
+}
+
+if (typeof window !== "undefined") window.EVENTIFY_EVENTS = eventifyCatalogue;
+if (typeof module !== "undefined") module.exports = eventifyCatalogue;

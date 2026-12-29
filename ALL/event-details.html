@@ -140,18 +140,33 @@
                             <div class="fw-semibold small" id="tierName"></div>
                             <div class="small text-secondary" id="unitPriceLabel"></div>
                         </div>
-                        <span class="badge text-bg-light border px-3 py-2">1 ticket</span>
+                        <div id="quantityBox">
+                            <label for="ticketQuantity" class="form-label" id="quantityLabel">Tickets</label>
+                            <select class="form-select" id="ticketQuantity">
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div id="ticketTotal">
                         <div class="d-flex justify-content-between fw-bold mb-3">
-                            <span>Total</span>
+                            <span id="totalTitle">Total</span>
                             <span class="total-price" id="totalLabel" aria-live="polite"></span>
                         </div>
                     </div>
 
                     <div class="alert alert-info" role="alert" id="checkoutNotice" hidden>
-                        Pay for this event using Stripe Test Mode. Use test card <strong>4242 4242 4242 4242</strong>,
+                        <p id="hostedNotice" class="mb-2" hidden>Choose the same quantity on Stripe. Changes there won’t update your demo tickets.</p>
+                        Stripe sandbox. Use test card <strong>4242 4242 4242 4242</strong>,
                         a future expiry date and any three-digit CVC. No real money is charged.
                     </div>
                     <div class="d-grid gap-2">
@@ -159,7 +174,7 @@
                     </div>
                     <div id="msg" class="alert alert-success small mt-3 mb-0" role="status" hidden>
                         <span id="msgText"></span>
-                        <a href="profile.html#tickets-tab" class="alert-link">View My Tickets</a>
+                        <a href="profile.html#tickets-tab" class="alert-link" id="viewTickets">View My Tickets</a>
                     </div>
                     <p id="ticketNote" class="small text-secondary mt-3 mb-0">Demo tickets are not valid for entry.</p>
                 </div>

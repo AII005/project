@@ -74,11 +74,6 @@ window.Eventify = (function () {
         return "event-details.html?id=" + event.id;
     }
 
-    // Paid events use server-side Stripe Checkout; individual Payment Links are not required.
-    function hasStripePaymentLink(event) {
-        return Number(event && event.price) > 0 && !event.isFree;
-    }
-
     // Lower-case text without Turkish accents, e.g. "Lefkoşa" -> "lefkosa".
     function normalizeText(value) {
         return String(value || "").replace(/İ/g, "I").toLowerCase()
@@ -171,7 +166,9 @@ window.Eventify = (function () {
     }
 
     function addTicket(ticket) {
-        return writeStorage(TICKETS_KEY, loadTickets().concat(ticket));
+        const tickets = loadTickets();
+        if (tickets.some(item => item.reference === ticket.reference)) return true;
+        return writeStorage(TICKETS_KEY, [ticket, ...tickets]);
     }
 
     // ---- Demo account (frontend only: passwords are never checked or stored) ----
@@ -447,7 +444,7 @@ window.Eventify = (function () {
 
     return {
         MONTHS, readStorage, writeStorage,
-        getEvent, eventDate, isPast, sortForListing, detailsUrl, hasStripePaymentLink,
+        getEvent, eventDate, isPast, sortForListing, detailsUrl,
         normalizeText, locationMatches, matchesSearch,
         formatDate, formatTime, formatEventDate, formatMoney, formatPrice, sameDay,
         loadPlanner, savePlanner, isPlanned, togglePlanned,

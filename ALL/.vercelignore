@@ -1,0 +1,8 @@
+.env*
+.vercel
+node_modules
+tests
+*.cmd
+*.ps1
+*.md
+server.js

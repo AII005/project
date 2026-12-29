@@ -98,13 +98,14 @@
     function ticketRow(ticket) {
         const event = Eventify.getEvent(ticket.eventId);
         const row = document.createElement("tr");
+        const color = ticket.status === "Demo" ? "text-bg-warning" : (ticket.total ? "text-bg-success" : "badge-pink");
         const cells = [
             eventLink(event),
             Eventify.formatEventDate(event),
             event.location,
             String(ticket.quantity),
             ticket.total ? Eventify.formatMoney(ticket.total) : "Free",
-            badge(ticket.status || ticket.reference, ticket.total ? "text-bg-success" : "badge-pink")
+            badge([ticket.status, ticket.reference].filter(Boolean).join(" · "), color)
         ];
         cells.forEach(content => {
             const cell = document.createElement("td");
@@ -130,6 +131,26 @@
         return row;
     }
 
+    function saveDemoTickets() {
+        const prefix = "#tickets-tab?";
+        if (!location.hash.startsWith(prefix)) return;
+        const params = new URLSearchParams(location.hash.slice(prefix.length));
+        const event = Eventify.getEvent(params.get("eventId"));
+        const quantity = Number(params.get("quantity"));
+        const reference = params.get("reference");
+        history.replaceState(null, "", "#tickets-tab");
+        if (!event?.checkout || !/^DEMO-\d{2,12}$/.test(reference) ||
+            !Number.isInteger(quantity) || quantity < 1 || quantity > 10) return;
+
+        // A static payment link cannot verify a payment. Only the server can issue a Paid booking.
+        Eventify.addTicket({ reference, eventId: event.id, quantity, total: event.price * quantity, status: "Demo" });
+        if (params.get("blocked") === "1") {
+            const link = byId("openCheckout");
+            link.href = event.checkout.url + "?client_reference_id=" + reference;
+            link.hidden = false;
+        }
+    }
+
     function setUpProfile() {
         const loggedIn = Eventify.isLoggedIn() && Eventify.getAccount();
         let account = loggedIn ? Eventify.getAccount() : SAMPLE_ACCOUNT;
@@ -142,9 +163,11 @@
             byId("profileCityText").textContent = account.city + ", Cyprus";
         }
 
-        // Real reservations and planner events; guests also see the sample ones.
-        const tickets = Eventify.loadTickets().concat(loggedIn ? [] : SAMPLE_TICKETS)
-            .filter(ticket => Eventify.getEvent(ticket.eventId));
+        saveDemoTickets();
+        // Never include sample seats in the count of an actual booking.
+        const bookings = Eventify.loadTickets().filter(ticket => Eventify.getEvent(ticket.eventId));
+        byId("demoNotice").hidden = !bookings.some(ticket => ticket.status === "Demo");
+        const tickets = !loggedIn && !bookings.length ? SAMPLE_TICKETS : bookings;
         const savedEvents = Eventify.loadFavorites().map(Eventify.getEvent).filter(Boolean);
 
         byId("sampleNotice").hidden = Boolean(loggedIn);

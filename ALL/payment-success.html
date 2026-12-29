@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Complete - EVENTIFY</title>
+    <title>Payment Status - EVENTIFY</title>
+    <meta name="referrer" content="same-origin">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="favicon.png">
@@ -19,12 +20,11 @@
 </header>
 <main class="container py-5" style="max-width:760px;">
     <section class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
-        <div class="display-4 text-success mb-3" aria-hidden="true">✓</div>
-        <h1 class="h2 fw-bold">Thank you!</h1>
-        <p id="paymentMessage" class="text-secondary">Returning to EVENTIFY...</p>
+        <h1 id="paymentTitle" class="h2 fw-bold">Checking payment</h1>
+        <p id="paymentMessage" class="text-secondary" role="status">Waiting for Stripe confirmation...</p>
         <div id="ticketSummary" class="alert alert-success text-start mt-3" hidden></div>
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-            <a href="profile.html#tickets-tab" class="btn btn-primary">View My Tickets</a>
+            <a href="profile.html#tickets-tab" id="viewTickets" class="btn btn-primary" hidden>View My Tickets</a>
             <a href="homepage.html" class="btn btn-outline-secondary">Back to Home</a>
         </div>
     </section>
@@ -87,33 +87,6 @@
 </footer>
 <script src="js/event-data.js"></script>
 <script src="js/main.js"></script>
-<script>
-(async function () {
-    const message = document.getElementById('paymentMessage');
-    const summary = document.getElementById('ticketSummary');
-    const sessionId = new URLSearchParams(window.location.search).get('session_id');
-    if (!sessionId) { message.textContent = 'No Stripe checkout session was provided. Your ticket has not been added.'; return; }
-    try {
-        const response = await fetch('/api/session-status?session_id=' + encodeURIComponent(sessionId));
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Could not verify the payment.');
-        if (result.status !== 'paid') { message.textContent = 'Stripe has not confirmed this payment. No ticket was added.'; return; }
-        const params = new URLSearchParams(window.location.search);
-        const savedSession = 'eventify-paid-session-' + sessionId;
-        if (localStorage.getItem(savedSession) !== 'saved') {
-            const eventId = Number(result.eventId || 0);
-            const event = Eventify.getEvent(eventId);
-            if (!event) throw new Error('The event for this payment could not be found.');
-            const reference = 'STRIPE-' + sessionId.slice(-8).toUpperCase();
-            const saved = Eventify.addTicket({ reference, eventId: event.id, quantity: 1, total: Number(result.total || 0) / 100, status: 'Paid' });
-            if (!saved) throw new Error('Payment verified, but the ticket could not be saved in this browser.');
-            localStorage.setItem(savedSession, 'saved');
-            summary.textContent = event.title + ' · ' + Eventify.formatEventDate(event) + ' · ' + Eventify.formatMoney(Number(result.total || 0) / 100) + ' · 1 ticket';
-        }
-        summary.hidden = false;
-        message.textContent = 'Payment confirmed. Your ticket has been added to My Profile.';
-    } catch (error) { message.textContent = error.message + ' Please keep your Stripe receipt and contact EVENTIFY support if needed.'; }
-})();
-</script>
+<script src="js/payment.js"></script>
 </body>
 </html>

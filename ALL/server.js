@@ -1,106 +1,59 @@
-// EVENTIFY Stripe Test Checkout server
-// Run: npm install && npm start
-// Add your Stripe TEST secret key to .env (never put it in frontend code).
-require("dotenv").config();
-const express = require("express");
-const Stripe = require("stripe");
-const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
+// Local server for the same functions used on the hosted site.
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const createCheckout = require("./api/create-checkout-session");
+const sessionStatus = require("./api/session-status");
+const { configured, send } = require("./lib/stripe");
+const health = require("./api/health");
+const webhook = require("./api/stripe-webhook");
 
-const app = express();
-const PORT = process.env.PORT || 4242;
-const stripeKey = process.env.STRIPE_SECRET_KEY;
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png" };
 
-if (!stripeKey || !stripeKey.startsWith("sk_test_")) {
-    console.error("Missing test key. Add STRIPE_SECRET_KEY=sk_test_... to .env");
-    process.exit(1);
+async function handle(req, res) {
+    const port = req.socket.localPort;
+    const host = req.headers.host;
+    if (!["localhost:" + port, "127.0.0.1:" + port].includes(host)) return send(res, 403, { error: "Local access only." });
+    req.localOrigin = "http://" + host;
+    const route = new URL(req.url, req.localOrigin).pathname;
+    if (route === "/api/health") return health(req, res);
+    if (route === "/api/stripe-webhook") return webhook(req, res);
+    if (route === "/api/session-status") return sessionStatus(req, res);
+    if (route === "/api/create-checkout-session") {
+        let body = "";
+        for await (const chunk of req) {
+            body += chunk;
+            if (body.length > 2048) return send(res, 413, { error: "Request too large." });
+        }
+        try { req.body = JSON.parse(body || "{}"); }
+        catch { return send(res, 400, { error: "Invalid JSON." }); }
+        return createCheckout(req, res);
+    }
+
+    // Serve only the public EVENTIFY pages and assets.
+    const file = route === "/" ? "homepage.html" : decodeURIComponent(route.slice(1));
+    if (!/^(?:[\w-]+\.html|favicon\.png|css\/[\w-]+\.css|js\/[\w-]+\.js|images\/[^/\\:]+\.(?:jpg|png))$/i.test(file)) {
+        return send(res, 404, { error: "Not found." });
+    }
+    const contents = await fs.promises.readFile(path.join(__dirname, file)).catch(() => null);
+    if (!contents) return send(res, 404, { error: "Not found." });
+    res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()], "Referrer-Policy": "same-origin" });
+    res.end(contents);
 }
-const stripe = new Stripe(stripeKey);
-const root = __dirname;
 
-// Read the authoritative shared event catalogue; the server never trusts
-// the price or event title sent by the browser.
-const eventContext = { window: {} };
-vm.runInNewContext(
-    fs.readFileSync(path.join(root, "js", "event-data.js"), "utf8"),
-    eventContext
-);
-const events = eventContext.window.EVENTIFY_EVENTS || [];
+function createServer() {
+    return http.createServer((req, res) => {
+        handle(req, res).catch(() => send(res, 400, { error: "Invalid request." }));
+    });
+}
 
-app.use(express.json());
-app.use(express.static(root));
-
-// Make the project open directly at its homepage when the server starts.
-app.get("/", (_req, res) => {
-    res.sendFile(path.join(root, "homepage.html"));
-});
-
-app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, stripeConfigured: Boolean(stripeKey && stripeKey.startsWith("sk_test_")) });
-});
-
-app.post("/api/create-checkout-session", async (req, res) => {
-    try {
-        const eventId = Number(req.body.eventId);
-        const quantity = 1; // Fixed quantity: one ticket per Stripe checkout.
-        const event = events.find(item => item.id === eventId);
-
-        if (!event) return res.status(404).json({ error: "Event not found." });
-        if (event.isFree || !Number.isFinite(event.price) || event.price <= 0) {
-            return res.status(400).json({ error: "This event does not require paid checkout." });
-        }
-
-        const session = await stripe.checkout.sessions.create({
-            mode: "payment",
-            line_items: [{
-                price_data: {
-                    currency: "try",
-                    product_data: {
-                        name: event.title,
-                        description: `${event.categoryLabel} · ${event.location}`
-                    },
-                    unit_amount: Math.round(event.price * 100)
-                },
-                quantity
-            }],
-            success_url: `${process.env.BASE_URL || `http://localhost:${PORT}`}/payment-success.html?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${process.env.BASE_URL || `http://localhost:${PORT}`}/event-details.html?id=${event.id}&payment=cancelled`,
-            metadata: {
-                eventId: String(event.id),
-                eventTitle: event.title,
-                quantity: String(quantity)
-            }
-        });
-
-        res.json({ url: session.url });
-    } catch (error) {
-        console.error("Stripe Checkout error:", error.message);
-        res.status(500).json({ error: "Stripe test checkout could not be created. Check the server key and Stripe account." });
-    }
-});
-
-app.get("/api/session-status", async (req, res) => {
-    try {
-        const sessionId = String(req.query.session_id || "");
-        if (!sessionId.startsWith("cs_test_")) {
-            return res.status(400).json({ error: "Invalid test checkout session." });
-        }
-        const session = await stripe.checkout.sessions.retrieve(sessionId);
-        res.json({
-            status: session.payment_status,
-            eventTitle: session.metadata?.eventTitle || "EVENTIFY event",
-            eventId: Number(session.metadata?.eventId || 0),
-            quantity: Number(session.metadata?.quantity || 1),
-            total: session.amount_total,
-            currency: session.currency
-        });
-    } catch (error) {
-        console.error("Stripe session verification error:", error.message);
-        res.status(500).json({ error: "Could not verify the payment session." });
-    }
-});
-
-app.listen(PORT, () => {
-    console.log(`EVENTIFY is running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    const env = path.join(__dirname, ".env");
+    if (fs.existsSync(env)) process.loadEnvFile(env);
+    const port = Number(process.env.PORT || 4242);
+    createServer().listen(port, "127.0.0.1", () => {
+        console.log("EVENTIFY http://127.0.0.1:" + port);
+        if (!configured()) console.log("Using hosted Stripe sandbox links. Live keys are disabled.");
+    });
+}
+module.exports = createServer;

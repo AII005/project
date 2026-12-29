@@ -1,4 +1,4 @@
-// EVENTIFY - Event details and one-ticket Stripe test checkout.
+// EVENTIFY - Event details, free reservations and Stripe Checkout.
 (function () {
     const DEFAULT_EVENT_ID = 16;
     const SWITCHER_IDS = [16, 15, 25];
@@ -79,64 +79,122 @@
         document.getElementById("evSchedule").append(...rows);
     }
 
-    function renderTickets() {
-        setText("tierName", event.ticketName || "General Admission");
-        setText("unitPriceLabel", !hasPrice ? "Price to be announced" : (event.isFree ? "Free per ticket" : Eventify.formatMoney(event.price) + " per ticket"));
-        document.getElementById("ticketTotal").hidden = false;
-        setText("totalLabel", hasPrice ? (event.isFree ? "Free" : Eventify.formatMoney(event.price)) : "To be announced");
-        const notice = document.getElementById("checkoutNotice");
+    async function renderTickets() {
+        const select = document.getElementById("ticketQuantity");
+        const free = event.isFree && event.price === 0;
         const msg = document.getElementById("msg");
-        if (paid) {
-            notice.hidden = false;
-            setText("ticketNote", "Secure Stripe test checkout. One ticket per payment.");
-            button.disabled = false; button.textContent = "Pay with Stripe (Test)";
-        } else if (event.isFree && event.price === 0) {
-            notice.hidden = true; button.disabled = false; button.textContent = "Reserve Free Pass";
-            setText("ticketNote", "One free pass can be reserved per action. Your reservation appears in My Profile.");
-        } else if (Number(event.price) > 0 && !event.isFree) {
-            notice.hidden = true;
-            button.disabled = true;
-            button.textContent = "Stripe Payment Not Configured";
-            setText("ticketNote", "Online payment is not available for this event yet.");
-        } else {
-            button.disabled = true; button.textContent = "Price Not Available Yet";
+        const previousQuantity = Number(params.get("quantity"));
+        if (Number.isInteger(previousQuantity) && previousQuantity >= 1 && previousQuantity <= select.options.length) {
+            select.value = String(previousQuantity);
         }
-        button.addEventListener("click", async function () {
-            msg.hidden = true;
-            if (paid) {
-                // Always use the same server-side Stripe Checkout flow for every paid event.
-                // This avoids category-specific or outdated Payment Links and uses the
-                // authoritative event ID/price from js/event-data.js on the server.
-                button.disabled = true;
-                button.textContent = "Connecting to Stripe...";
+        setText("tierName", event.ticketName || "General Admission");
+        setText("unitPriceLabel", paid ? Eventify.formatMoney(event.price) + " per ticket" : Eventify.formatPrice(event));
+        document.getElementById("checkoutNotice").hidden = !paid;
+        document.getElementById("quantityBox").hidden = !paid && !free;
+        if (!paid && !free) {
+            setText("totalLabel", "To be announced");
+            setText("ticketNote", "Booking opens when the price is announced.");
+            return;
+        }
+
+        // A static copy can use the account's reusable Stripe payment links.
+        // With a configured server, the exact quantity goes straight to Checkout.
+        if (paid && !event.checkout && location.protocol === "file:") {
+            setText("totalLabel", Eventify.formatMoney(event.price));
+            setText("ticketNote", "This event needs an updated payment link.");
+            document.getElementById("quantityBox").hidden = true;
+            document.getElementById("checkoutNotice").hidden = true;
+            return;
+        }
+        let hosted = false;
+        if (paid && event.checkout) {
+            button.textContent = "Checking payment options...";
+            hosted = true;
+            if (location.protocol !== "file:") {
                 try {
-                    const response = await fetch("/api/create-checkout-session", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                        body: JSON.stringify({ eventId: event.id })
-                    });
-                    const raw = await response.text();
-                    let result = {};
-                    try { result = raw ? JSON.parse(raw) : {}; }
-                    catch (_) { throw new Error("Stripe server returned an invalid response. Start EVENTIFY with npm start, not Live Server."); }
-                    if (!response.ok || !result.url) {
-                        throw new Error(result.error || "Stripe Checkout could not be created. Check the server and Stripe test key.");
-                    }
-                    window.location.assign(result.url);
-                } catch (error) {
-                    setText("msgText", error.message || "Stripe checkout is unavailable. Start the EVENTIFY server with npm start.");
-                    msg.hidden = false;
-                    button.disabled = false;
-                    button.textContent = "Pay with Stripe (Test)";
+                    const check = await fetch("/api/health", { cache: "no-store", signal: AbortSignal.timeout(3500) });
+                    hosted = !check.ok || (await check.json()).stripeConfigured !== true;
+                } catch { hosted = true; }
+            }
+        }
+        function showMessage(text, type) {
+            msg.className = "alert alert-" + type + " small mt-3 mb-0";
+            setText("msgText", text);
+            document.getElementById("viewTickets").hidden = type !== "success";
+            msg.hidden = false;
+        }
+        function updateTotal() {
+            const count = Number(select.value);
+            const total = Eventify.formatMoney(event.price * count);
+            setText("totalLabel", paid ? total : "Free");
+            if (hosted) {
+                button.textContent = "Continue to Stripe (Test)";
+                return;
+            }
+            button.textContent = paid ? "Pay " + total + " with Stripe (Test)" : "Reserve " + count + (count === 1 ? " free pass" : " free passes");
+        }
+        select.addEventListener("change", () => { msg.hidden = true; updateTotal(); });
+        updateTotal();
+        button.disabled = false;
+        setText("ticketNote", "Your tickets are saved in My Profile in this browser.");
+        if (hosted) {
+            setText("totalTitle", "Demo total");
+            document.getElementById("hostedNotice").hidden = false;
+            setText("ticketNote", "Stripe opens in a new tab. Your selection goes straight to My Tickets as a demo, even if you cancel checkout.");
+        }
+        if (paid && params.get("payment") === "cancelled") {
+            localStorage.removeItem("eventify-pending-checkout");
+            showMessage("Checkout cancelled. No tickets were added.", "warning");
+        }
+
+        button.addEventListener("click", async () => {
+            const quantity = Number(select.value);
+            msg.hidden = true;
+            if (free) {
+                const reference = "EVF-" + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 12);
+                if (Eventify.addTicket({ reference, eventId: event.id, quantity, total: 0, status: "Registered" })) {
+                    showMessage("Reserved " + quantity + (quantity === 1 ? " pass" : " passes") + " for " + event.title + ".", "success");
                 }
                 return;
             }
-            if (event.isFree && event.price === 0) {
-                const reference = "EVF-" + Math.floor(10000 + Math.random() * 90000);
-                if (!Eventify.addTicket({ reference, eventId: event.id, quantity: 1, total: 0, status: "Registered" })) return;
-                setText("msgText", "Reserved 1 free pass for " + event.title + ". Ref: " + reference + ".");
-                msg.hidden = false;
+
+            button.disabled = select.disabled = true;
+            button.textContent = "Connecting to Stripe...";
+            try {
+                if (hosted) {
+                    // Send the selection to the profile even when file:// storage is isolated by page.
+                    const reference = "DEMO-" + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 12);
+                    const demo = new URLSearchParams({ eventId: event.id, quantity, reference });
+                    const tab = window.open("about:blank", "_blank");
+                    if (tab) {
+                        tab.opener = null;
+                        tab.location.replace(event.checkout.url + "?client_reference_id=" + reference);
+                    } else {
+                        demo.set("blocked", "1");
+                    }
+                    window.location.assign("profile.html#tickets-tab?" + demo);
+                    return;
+                }
+                const response = await fetch("/api/create-checkout-session", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ eventId: event.id, quantity })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.url) throw new Error(result.error || "The Stripe checkout service is unavailable on this site.");
+                if (!Eventify.writeStorage("eventify-pending-checkout", result.id)) {
+                    throw new Error("Allow browser storage before starting checkout.");
+                }
+                window.location.assign(result.url);
+            } catch (error) {
+                showMessage(error.message, "danger");
+                button.disabled = select.disabled = false;
+                updateTotal();
             }
+        });
+        window.addEventListener("pageshow", () => {
+            button.disabled = select.disabled = false;
+            updateTotal();
         });
     }
 
