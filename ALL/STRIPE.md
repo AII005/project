@@ -3,11 +3,13 @@
 ## Demo without a server
 
 1. Open `homepage.html` in a browser with internet access. Choose a paid event such as **Live Music Night**.
-2. Select 1–10 tickets and click **Continue to Stripe (Test)**. The EVENTIFY tab opens **My Tickets**. In the Stripe tab, choose the same quantity. If the tab was blocked, use **Open Stripe checkout** in My Tickets.
+2. Select 1–10 tickets and click **Pay**. Stripe opens with the selected quantity and total. The EVENTIFY tab opens **My Tickets**. If the tab was blocked, use **Open Stripe checkout** in My Tickets.
 3. For three Live Music Night tickets, check that the total is **3 × 550 TL = 1,650 TL**. Use Stripe's test Visa `4242 4242 4242 4242`, a future expiry and a three-digit test CVC. Never enter real card details.
 4. Sign in to the linked Stripe account in test mode. Open [Payments](https://dashboard.stripe.com/test/payments) to show the successful transaction, or [Payment Links](https://dashboard.stripe.com/test/payment-links) to show the event links.
 
-Standalone checkout immediately saves the selection as **Demo** in the browser. The demo remains if you cancel or change the quantity on Stripe. Check Stripe for the actual test payment. Refreshing My Tickets does not duplicate the entry. Free reservations stay marked **Registered**.
+Standalone checkout immediately saves the selection as **Demo** in the browser. The demo remains if you cancel. Check Stripe for the actual test payment. Refreshing My Tickets does not duplicate the entry. Free reservations stay marked **Registered**.
+
+Single tickets use the event’s original test link. For 2–10 tickets, `js/ticket-links.js` selects a fixed Stripe link by unit price and quantity. Events with equal prices share these links, so the checkout can say **EVENTIFY · Event tickets**. The Stripe client reference includes the event ID and demo booking reference. Never substitute a single-ticket link for a missing quantity.
 
 ## Website checkout with My Tickets
 

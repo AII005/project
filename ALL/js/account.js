@@ -141,12 +141,14 @@
         history.replaceState(null, "", "#tickets-tab");
         if (!event?.checkout || !/^DEMO-\d{2,12}$/.test(reference) ||
             !Number.isInteger(quantity) || quantity < 1 || quantity > 10) return;
+        const checkoutUrl = TicketLinks.url(event, quantity, reference);
+        if (!checkoutUrl) return;
 
         // A static payment link cannot verify a payment. Only the server can issue a Paid booking.
         Eventify.addTicket({ reference, eventId: event.id, quantity, total: event.price * quantity, status: "Demo" });
         if (params.get("blocked") === "1") {
             const link = byId("openCheckout");
-            link.href = event.checkout.url + "?client_reference_id=" + reference;
+            link.href = checkoutUrl;
             link.hidden = false;
         }
     }

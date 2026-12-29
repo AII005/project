@@ -6,6 +6,8 @@ const vm = require("node:vm");
 const { createHmac } = require("node:crypto");
 const createServer = require("../server");
 const events = require("../js/event-data");
+const TicketLinks = require("../js/ticket-links");
+const booking = require("../lib/booking");
 const originalFetch = global.fetch;
 const server = createServer();
 let base, form, session, stripeCalls = 0;
@@ -174,7 +176,36 @@ test("Each priced event has its own test link and all other events have none", (
     }
 });
 
-test("Standalone checkout opens My Tickets with one demo booking, including when popups are blocked", async () => {
+test("Every paid event uses a different link for each quantity and never falls back to one", () => {
+    for (const event of events.filter(e => e.price > 0)) {
+        const links = Array.from({ length: 10 }, (_, i) => TicketLinks.find(event, i + 1));
+        assert.equal(links[0].url, event.checkout.url);
+        assert.equal(new Set(links.map(link => link.url)).size, 10);
+        assert.equal(new Set(links.map(link => link.linkId)).size, 10);
+        for (const link of links) assert.ok(link.url.startsWith("https://buy.stripe.com/test_"));
+        for (const n of [0, 1.5, 11]) assert.equal(TicketLinks.url(event, n, "DEMO-123"), null);
+    }
+    const show = events.find(e => e.id === 34);
+    assert.equal(TicketLinks.url(show, 2, "DEMO-123"),
+        "https://buy.stripe.com/test_00w14n0R1bYd8et6Y6a7C0O?client_reference_id=E34-DEMO-123");
+    assert.equal(TicketLinks.find({ ...show, price: 999 }, 2), null);
+});
+
+test("A shared Stripe link is matched to the event, quantity and unit price", () => {
+    const show = events.find(e => e.id === 15);
+    const stripeSession = {
+        id, mode: "payment", status: "complete", payment_status: "paid", currency: "try",
+        metadata: { app: "EVENTIFY", kind: "ticket_quantity_v1", quantity: "3" },
+        payment_link: TicketLinks.find(show, 3).linkId, client_reference_id: "E15-DEMO-123",
+        amount_total: 165000, line_items: { data: [{ quantity: 3, price: { unit_amount: 55000 } }] }
+    };
+    assert.equal(booking(stripeSession, id).eventId, 15);
+    assert.equal(booking({ ...stripeSession, client_reference_id: "E34-DEMO-123" }, id).code, 400);
+    assert.equal(booking({ ...stripeSession, payment_link: TicketLinks.find(show, 2).linkId }, id).code, 400);
+    assert.equal(booking({ ...stripeSession, amount_total: 55000 }, id).code, 409);
+});
+
+test("Standalone checkout sends the selected quantity to Stripe and My Tickets, even with popups blocked", async () => {
     function element() {
         return {
             children: [], classList: { add() {}, toggle() {} },
@@ -184,7 +215,7 @@ test("Standalone checkout opens My Tickets with one demo booking, including when
         };
     }
     const scripts = {};
-    for (const file of ["main", "details", "payment", "account"]) {
+    for (const file of ["main", "ticket-links", "details", "payment", "account"]) {
         scripts[file] = new vm.Script(fs.readFileSync(require.resolve("../js/" + file), "utf8"));
     }
     function page(name, hash, storage) {
@@ -200,18 +231,23 @@ test("Standalone checkout opens My Tickets with one demo booking, including when
         });
         ctx.window = ctx;
         scripts.main.runInContext(ctx);
+        scripts["ticket-links"].runInContext(ctx);
         if (name === "profile") {
             scripts.payment.runInContext(ctx);
             scripts.account.runInContext(ctx);
         }
         return { ctx, nodes };
     }
-    for (const blocked of [false, true]) {
+    for (const [eventId, quantity, total, blocked] of [[15, 3, 1650, false], [34, 2, 2000, false], [34, 2, 2000, true], [15, 10, 5500, true]]) {
         const { ctx, nodes } = page("event-details", "", new Map());
+        ctx.location.search = "?id=" + eventId;
         const popup = { location: { replace(url) { this.next = url; } } };
         ctx.open = () => blocked ? null : popup;
-        Object.assign(nodes.ticketQuantity, { value: "3", options: Array(10) });
+        Object.assign(nodes.ticketQuantity, { value: "1", options: Array(10) });
         scripts.details.runInContext(ctx);
+        nodes.ticketQuantity.value = String(quantity);
+        nodes.ticketQuantity.change();
+        assert.equal(nodes.totalLabel.textContent, ctx.Eventify.formatMoney(total));
         await nodes.reserveBtn.click();
         assert.ok(ctx.location.next.startsWith("profile.html#tickets-tab?"));
         const hash = ctx.location.next.slice("profile.html".length);
@@ -219,18 +255,20 @@ test("Standalone checkout opens My Tickets with one demo booking, including when
         const profile = page("profile", hash, storage);
         assert.equal(profile.ctx.location.hash, "#tickets-tab");
         assert.equal(profile.nodes["tickets-tab"].shown, true);
-        assert.equal(profile.nodes.ticketCount.textContent, 3);
+        assert.equal(profile.nodes.ticketCount.textContent, quantity);
         assert.equal(profile.nodes.demoNotice.hidden, false);
         const [ticket] = profile.ctx.Eventify.loadTickets();
         assert.equal(ticket.status, "Demo");
-        assert.equal(ticket.eventId, 15);
-        assert.equal(ticket.quantity, 3);
-        assert.equal(ticket.total, 1650);
+        assert.equal(ticket.eventId, eventId);
+        assert.equal(ticket.quantity, quantity);
+        assert.equal(ticket.total, total);
         const url = blocked ? profile.nodes.openCheckout.href : popup.location.next;
-        assert.equal(url, events.find(e => e.id === 15).checkout.url + "?client_reference_id=" + ticket.reference);
+        const selected = events.find(e => e.id === eventId);
+        assert.equal(url, TicketLinks.url(selected, quantity, ticket.reference));
+        assert.notEqual(url.split("?")[0], selected.checkout.url);
         assert.equal(page("profile", hash, storage).ctx.Eventify.loadTickets().length, 1);
-        assert.equal(page("profile", "#tickets-tab", storage).nodes.ticketCount.textContent, 3);
-        const invalid = hash.replace("quantity=3", "quantity=11");
+        assert.equal(page("profile", "#tickets-tab", storage).nodes.ticketCount.textContent, quantity);
+        const invalid = hash.replace("quantity=" + quantity, "quantity=11");
         assert.equal(page("profile", invalid, new Map()).ctx.Eventify.loadTickets().length, 0);
     }
 });

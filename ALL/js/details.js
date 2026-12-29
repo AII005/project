@@ -127,10 +127,6 @@
             const count = Number(select.value);
             const total = Eventify.formatMoney(event.price * count);
             setText("totalLabel", paid ? total : "Free");
-            if (hosted) {
-                button.textContent = "Continue to Stripe (Test)";
-                return;
-            }
             button.textContent = paid ? "Pay " + total + " with Stripe (Test)" : "Reserve " + count + (count === 1 ? " free pass" : " free passes");
         }
         select.addEventListener("change", () => { msg.hidden = true; updateTotal(); });
@@ -138,8 +134,6 @@
         button.disabled = false;
         setText("ticketNote", "Your tickets are saved in My Profile in this browser.");
         if (hosted) {
-            setText("totalTitle", "Demo total");
-            document.getElementById("hostedNotice").hidden = false;
             setText("ticketNote", "Stripe opens in a new tab. Your selection goes straight to My Tickets as a demo, even if you cancel checkout.");
         }
         if (paid && params.get("payment") === "cancelled") {
@@ -164,11 +158,13 @@
                 if (hosted) {
                     // Send the selection to the profile even when file:// storage is isolated by page.
                     const reference = "DEMO-" + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 12);
+                    const checkoutUrl = TicketLinks.url(event, quantity, reference);
+                    if (!checkoutUrl) throw new Error("Checkout is unavailable for this quantity. No tickets were saved.");
                     const demo = new URLSearchParams({ eventId: event.id, quantity, reference });
                     const tab = window.open("about:blank", "_blank");
                     if (tab) {
                         tab.opener = null;
-                        tab.location.replace(event.checkout.url + "?client_reference_id=" + reference);
+                        tab.location.replace(checkoutUrl);
                     } else {
                         demo.set("blocked", "1");
                     }

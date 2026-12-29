@@ -37,7 +37,10 @@ module.exports = async function webhook(req, res) {
         if (order.error) return send(res, order.code, { error: order.error });
         // Stripe stores the same booking reference even if the buyer closes the tab.
         if (order.status === "paid" && session.metadata.booking !== order.reference) {
-            await stripe("/" + object.id, { "metadata[booking]": order.reference, "metadata[quantity]": order.quantity });
+            await stripe("/" + object.id, {
+                "metadata[booking]": order.reference, "metadata[quantity]": order.quantity,
+                "metadata[eventId]": order.eventId, "metadata[eventTitle]": order.eventTitle
+            });
         } else if (order.status !== "paid" && event.type === "checkout.session.async_payment_failed") {
             await stripe("/" + object.id, { "metadata[booking]": "failed" });
         }
